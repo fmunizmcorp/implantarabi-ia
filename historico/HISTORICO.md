@@ -38,3 +38,4 @@
 - Aviso ao manual (`manualrabi/entrada/atualizacao-2026-11-22-api-externa-limites-e-codigos.md`): limite por token, textos de 401, 409 ITEM_EM_USO, `version`, PUT do convênio parcial no código (pendência C11).
 - Próximo passo: na 1ª clínica, aplicar a estrutura nova, fazer a conferência F006 ampliada e medir, num PUT real de serviço com só um campo, que o resto ficou intacto (prova antes/depois).
 - Repositório-modelo republicado pela sessão do kit (`implantarabi-modelo-clinica` `e2c4450`, kit 0.4.0; `exportar_modelo.py --checar` PASS; `verificar_vazamento` PASS). O workflow `publicar-modelo` não publica sozinho: falta o secret `MODELO_PUSH_TOKEN`.
+- 2026-12-01: secret `MODELO_PUSH_TOKEN` cadastrado pelo Diretor; workflow `publicar-modelo` testado por disparo manual (run 46749529230) — modelo já igual ao kit 0.4.0. A partir de agora o modelo é publicado sozinho a cada versão. Token registrado (sem valor) em `maestro:credenciais/github-modelo-push-token.md`.
