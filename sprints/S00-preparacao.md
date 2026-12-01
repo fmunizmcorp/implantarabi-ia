@@ -89,8 +89,8 @@ sprint compara documento × Rabi antes de propor.
 
 Respostas-armadilha já documentadas: `GET /parametros/orcamento` sem
 configuração devolve o número `0` cru; `acolhimento`, `servicos-online` e
-`termo` podem devolver `null` com 200; `GET /parametros/desconto` devolve 404 se
-nunca configurado — nada disso é erro de chave.
+`termo` podem devolver `null` com 200; `GET /parametros/desconto` devolve 200 com
+`configurado: false` se nunca configurado (antes de 27/11/2026: 404) — nada disso é erro de chave.
 
 ## Gravação
 

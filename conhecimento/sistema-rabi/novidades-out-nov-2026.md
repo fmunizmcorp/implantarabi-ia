@@ -1,6 +1,6 @@
 # O que mudou no Rabi de 29/09 a 01/12/2026 — impacto na implantação
 
-> **Fonte:** manual oficial (https://www.rabisistemas.com.br/manual/ — atualizacoes-2026, regras-de-negocio, api-externa, demandas D-37 a D-54, conferidas pela equipe do manual contra o código de produção `deploy_prd`) · Swagger de 22/11/2026 (`../api-externa/spec/openapi-2026-11-22.json`) · medição da API em 22/11 · **Conferido em:** 2026-12-01 (§6: código `deploy_prd` de 22/11 a 01/12, pipelines de produção conferidos)
+> **Fonte:** manual oficial (https://www.rabisistemas.com.br/manual/ — atualizacoes-2026, regras-de-negocio, api-externa, demandas D-37 a D-54, conferidas pela equipe do manual contra o código de produção `deploy_prd`) · Swagger de 22/11/2026 e de 01/12/2026 (`../api-externa/spec/openapi-2026-11-22.json`, `openapi-2026-12-01.json`) · medição da API em 22/11 · **Conferido em:** 2026-12-01 (§6: código `deploy_prd` de 22/11 a 01/12, pipelines de produção conferidos)
 > **Vale para:** produção em 01/12/2026 · **Kit:** v0.4.1
 
 Leia antes de qualquer sprint se a clínica começou (ou parou) antes de novembro: várias telas e

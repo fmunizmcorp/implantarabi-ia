@@ -56,7 +56,8 @@ Cada sprint depende das anteriores. Playbook de cada uma em `../sprints/`:
    item no que é novo; em bloco só depois que o 1º item do bloco saiu certo.
 5. **Convênios (S10–S11):** siga [04-modo-convenio.md](04-modo-convenio.md), um convênio por vez.
 6. **Logins (S09/S14):** você cria pela rota externa `POST /colaboradores/{id}/usuario`
-   (senha inicial ≥ 8 caracteres; `409` = já tem login, não é erro), registra a
+   (senha inicial ≥ 8 caracteres; login existente com o mesmo e-mail é vinculado; `409` = o login é de
+   **outro** colaborador — pare e pergunte ao dono), registra a
    senha inicial em `credenciais/CREDENCIAIS.md` e avisa da troca no 1º acesso.
    Perfis e permissões: ver o playbook da S14 (parte pode exigir a tela).
 7. **Depois de cada passo:** atualize `sprints/Sxx.md` e `ESTADO.md`, commit +

@@ -81,8 +81,9 @@ parecidas. Na dúvida, "não tenho certeza" + pergunta.
   agenda, faturamento e vínculos com convênio.
 - Colaborador existente: GET antes de corrigir (foto antes). O PUT é **parcial** desde 01/10: mande só o que muda; não reativa colaborador desativado (403 `COLABORADOR_INATIVO` nas rotas que exigem ativo).
 - **Grade recusada em consultório ocupado** no mesmo dia/horário (18/11, FAQ F009); inativar grade **realoca** os agendamentos futuros dela.
-- Login: `409` em `POST /colaboradores/{id}/usuario` = **já tem login**. Não é
-  erro: anote "login já existia".
+- Login: desde 27/11/2026 um login que já existe (mesmo e-mail) e não é de ninguém é **vinculado** ao
+  colaborador (sucesso). `409` em `POST /colaboradores/{id}/usuario` = o login já é de **outro**
+  colaborador (a resposta diz qual) — **pare e pergunte ao dono**; não crie outro e-mail para contornar.
 
 ## Gravação
 

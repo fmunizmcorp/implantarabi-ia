@@ -43,7 +43,7 @@ antes × depois).
 | Tarefa | Onde | Pela API externa? |
 |---|---|---|
 | Criar colaborador (profissional ou administrativo) | Configurações → Colaboradores | Sim (`/colaboradores`) |
-| **Criar o login** do colaborador | Configurações → Colaboradores | **Sim:** `POST /colaboradores/{id}/usuario` (e-mail + senha ≥ 8 caracteres; **409 = já tem login**, não é falha). Cria o acesso no Keycloak |
+| **Criar o login** do colaborador | Configurações → Colaboradores | **Sim:** `POST /colaboradores/{id}/usuario` (e-mail + senha ≥ 8 caracteres; login existente com o mesmo e-mail é vinculado; **409 = o login já é de outro colaborador** — pare e pergunte). Cria o acesso no Keycloak |
 | Montar perfis, grupos e atribuir ao usuário | Configurações → Colaboradores → editar → perfis | **Não** — a API externa não cobre perfis e permissões. Faça com o implantador na tela, a partir da matriz aprovada |
 | Alçadas de desconto | Configurações → Parâmetros (descontos) | Parâmetros de desconto têm rota própria (ver [../api-externa/00-INDICE.md](../api-externa/00-INDICE.md)) |
 

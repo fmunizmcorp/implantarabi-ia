@@ -70,7 +70,7 @@ listagens paginadas): `GET /atendimentos/historico`, `GET /estoque/historico/{id
 |---|---|
 | `GET /parametros/orcamento` | o número `0` cru |
 | `GET /parametros/acolhimento`, `/parametros/servicos-online`, `/parametros/termo` | `null` com 200 |
-| `GET /parametros/desconto` | **404** |
+| `GET /parametros/desconto` | 200 com `configurado: false` e níveis 0 (desde 27/11/2026; antes **404**) |
 | `GET /parametros/desconto/colaborador/{id}` | 200 com `nivelAlcada: "NIVEL0"`, `percentual: 0` |
 | `GET /parametros/financeiro`, `/parametros/estoque` | objeto reduzido, sem `id` |
 | `GET /faturamento/glosas/guia/{guiaMae}` | **um objeto** com três listas (não é lista) |

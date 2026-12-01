@@ -14,6 +14,7 @@ O que mudou no Rabi de 22/11 a 01/12/2026 (código `deploy_prd`, pipelines de pr
 - Docs: novidades §6, defeitos, proibidas, ESSENCIAL, F003, S08/S09/S10b/S12/S14/S15. 269 testes.
 - Ação nas clínicas: preencha `sessoesOrcamento` e as observações de agendamento (serviço e especialidade do profissional) quando o contrato ou o protocolo da clínica pedir — pela prévia e pelo ritual de carga.
 - Ação nas clínicas: nunca use "Estornar" para corrigir uma baixa errada (é devolução em dinheiro); registre a pendência e avise o dono.
+- Ação nas clínicas: ao criar login de colaborador, `409` agora significa que o login já é de **outro** colaborador — pare e pergunte ao dono (login existente sem dono é vinculado sozinho).
 - Ação nas clínicas: inclua nos testes (S15) o agendamento de serviço que exige autorização prévia (deve ficar "Pendente autorização").
 
 ## v0.4.0 — 2026-11-22
