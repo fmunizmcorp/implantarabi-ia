@@ -114,6 +114,12 @@ parecidas. Na dúvida, "não tenho certeza" + pergunta.
 
 ## Armadilhas desta sprint
 
+- **Novidades de 24–30/11/2026:** cada especialidade do colaborador aceita `observacaoAgendamento` (orienta a IA
+  e a recepção); a grade passa a respeitar "máx. encaixes por horário" e "tempo mínimo entre encaixes" — preencha
+  de propósito; `DELETE /colaboradores/{id}` aceita `motivo` (só com ordem escrita); reativar pela tela traz
+  grades, empresas e especialidades (grades com conflito ficam de fora). **Login:** um login que já existe
+  (mesmo e-mail) é vinculado; 409 = o login já é de outro colaborador — pare e pergunte, não invente outro e-mail.
+
 - UF **por extenso** no endereço; `uf` do conselho e da especialidade é **ID**.
 - `especialidadeId` vem do catálogo de especialidades, que não tem listagem na
   API externa: anotar pela tela.

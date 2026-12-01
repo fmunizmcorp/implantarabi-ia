@@ -126,6 +126,10 @@ DI-1 (contas e caixas), DI-2 (formas de pagamento e taxas de cartão), DI-3
 
 ## Armadilhas desta sprint
 
+- **NFS-e gerada do agendamento** (28/11/2026) usa a mesma empresa da emissão automática (unidade do
+  pagamento): configure o emitente de **cada unidade** que fatura. **"Estornar" parcela é devolução em dinheiro**
+  e não desfaz baixa (#720 roadmap) — nunca use para corrigir lançamento.
+
 - `PUT /parametros/financeiro`: omitir `categoriaPagamentoId`/`centroDeCustoId`
   (ou mandar 0, "" ou false) grava `null` — reenvie tudo.
 - Repasse é gravado **no colaborador** (quem procura em Financeiro não acha). O PUT do

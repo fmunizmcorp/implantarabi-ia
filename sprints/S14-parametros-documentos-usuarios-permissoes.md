@@ -121,6 +121,9 @@ Matriz de partida (o manual indica e a clínica refina por ação):
 
 ## Armadilhas desta sprint
 
+- `GET /parametros/desconto` sem configuração responde 200 com `configurado:false` (desde 27/11/2026; antes 404).
+  Sem descontos configurados a tela avisa — combine os níveis com o dono e grave (objeto completo).
+
 - Dar Configurações para recepção ou Financeiro para profissional sem motivo
   escrito.
 - PUT parcial de parâmetro gravando `null` em vínculos (os PUT de `/parametros/*` **não** declaram

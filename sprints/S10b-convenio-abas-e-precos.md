@@ -220,6 +220,10 @@ Detalhe: [07-quatro-linhas](../conhecimento/precos-e-conversao/07-quatro-linhas-
 
 ## Armadilhas desta sprint
 
+- **"Exige autorização" passou a travar o agendamento** (26/11/2026): agendamento de serviço que exige
+  autorização prévia fica em "Pendente autorização" até haver autorização de **cada** serviço (senão 422, inclusive
+  pela IA de atendimento). Marque só o que o contrato exige.
+
 - **Especialidade não atendida recusa Utiliza** (desde 29/09, #628): grave a aba Especialidades
   (com "Atende") **antes** da aba Serviços; o `PUT /convenios/{id}/servicos` devolve o item como
   problema. Colaborador de especialidade não atendida também não é vinculado. A trava está

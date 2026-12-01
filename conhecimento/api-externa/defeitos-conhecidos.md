@@ -13,7 +13,7 @@ kit ainda não mediu — o cliente continua tolerante ao comportamento antigo.
 |---|---|---|---|---|
 | 1 | Chave inválida ou revogada respondia **503** (`"Não foi possível validar a chave de API."`) no lugar de 401 | **corrigido (medido 22/11/2026)**: `rbk_` falsa → 401 "Chave de API inválida ou expirada."; `rbt_` falso → 401 "Token de integração inválido, revogado ou expirado."; sem cabeçalho → 401. 503 ficou só para falha real do validador (`apiKeyTenantResolver`) | 401 | `cliente.py`: 401 → `ChaveInvalida`; 503 → uma nova tentativa e depois "indisponível" (só vira `ChaveInvalida` se a mensagem antiga voltar) |
 | 2 | Rotas `PUT`/`PATCH` sem dizer se sobrescrevem ou mantêm | **resolvido (01–02/10, `7d16cd50`/`49362b61`)**: regra parcial explícita em 13 rotas; as que não declaram seguem tratadas como sobrescrita | foto depois + diff | [convencoes.md](convencoes.md) §4; `corpo_escrita.py` modo parcial |
-| 3 | Swagger se contradizia sobre criar login | corrigido (medido 24/09 noite): existe `POST /colaboradores/{id}/usuario` | `409` = já tem login | criar login só com lista aprovada |
+| 3 | Swagger se contradizia sobre criar login | corrigido (medido 24/09 noite): existe `POST /colaboradores/{id}/usuario` | `409` = o login já é de **outro** colaborador (desde 27/11 um login existente sem dono é vinculado) | criar login só com lista aprovada |
 | 4 | 4 listagens fora do envelope `dados` (`/tabelas-preco` lista crua; `/orcamentos` `{message,data}`; `/financeiro/movimentacoes` `{data,meta}`; `/estoque/saldo-produtos` `{items…}`) | **corrigido (medido 25/09 ~12h)**: as quatro — e também `/grades-colaborador` — devolvem o envelope padrão `{dados, page, pageSize, total, totalPages}` | `normalizar_envelope()` informa o formato lido em `ultima_leitura["formato"]` | o cliente segue aceitando os 5 formatos (reversão ou ambiente antigo) |
 | 5 | Rotas sem paginação real (`/estoque` devolvia 7,9 MB; grades e agenda devolviam tudo) | `/estoque`: corrigido (medido 24/09). Grades e `/agendamentos`: corrigido (declarado 25/09 — agenda exige `data`) | `pageSize` da resposta maior que o pedido | ler com filtros; `ler_tudo()` confere total |
 | 6 | `GET /faturamento/divergencias` respondia 500 | corrigido (medido 24/09) | — | — |
@@ -55,7 +55,8 @@ kit ainda não mediu — o cliente continua tolerante ao comportamento antigo.
 ## 3. Pontos de atenção que não são defeito, mas derrubam scripts
 
 - Respostas sem configuração: `0` cru (`/parametros/orcamento`), `null` com 200
-  (`/parametros/acolhimento`, `/servicos-online`, `/termo`), 404 (`/parametros/desconto`).
+  (`/parametros/acolhimento`, `/servicos-online`, `/termo`). `GET /parametros/desconto` sem configuração: desde
+  27/11/2026 responde **200** `{configurado:false, descontoNivel1..3:0, …}` (antes 404).
 - `POST /taxas` responde 200 (não 201); vários `PUT` respondem 202.
 - `registroANS` (criação) × `codigoANS` (atualização) no convênio; `somarItems` (escrita)
   × `somarItens` (leitura) no serviço.

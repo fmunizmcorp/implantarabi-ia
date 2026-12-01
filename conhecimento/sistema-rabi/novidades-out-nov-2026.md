@@ -1,7 +1,7 @@
-# O que mudou no Rabi de 29/09 a 22/11/2026 — impacto na implantação
+# O que mudou no Rabi de 29/09 a 01/12/2026 — impacto na implantação
 
-> **Fonte:** manual oficial (https://www.rabisistemas.com.br/manual/ — atualizacoes-2026, regras-de-negocio, api-externa, demandas D-37 a D-54, conferidas pela equipe do manual contra o código de produção `deploy_prd`) · Swagger de 22/11/2026 (`../api-externa/spec/openapi-2026-11-22.json`) · medição da API em 22/11 · **Conferido em:** 2026-11-22
-> **Vale para:** produção em 22/11/2026 · **Kit:** v0.4.0
+> **Fonte:** manual oficial (https://www.rabisistemas.com.br/manual/ — atualizacoes-2026, regras-de-negocio, api-externa, demandas D-37 a D-54, conferidas pela equipe do manual contra o código de produção `deploy_prd`) · Swagger de 22/11/2026 (`../api-externa/spec/openapi-2026-11-22.json`) · medição da API em 22/11 · **Conferido em:** 2026-12-01 (§6: código `deploy_prd` de 22/11 a 01/12, pipelines de produção conferidos)
+> **Vale para:** produção em 01/12/2026 · **Kit:** v0.4.1
 
 Leia antes de qualquer sprint se a clínica começou (ou parou) antes de novembro: várias telas e
 regras mudaram. O que não tem data de produção aqui é **roadmap** — não prometa.
@@ -61,7 +61,7 @@ regras mudaram. O que não tem data de produção aqui é **roadmap** — não p
 
 - **Grade recusada em consultório ocupado** no mesmo dia/horário (18/11, #707) — FAQ F009.
 - **Inativar grade realoca os agendamentos futuros** dela (21/11, #708 parte 1). Inativar/reativar
-  colaborador sem perder grades = roadmap.
+  colaborador sem perder grades: entregue em 24–25/11 (ver §6).
 - **Orçamento:** aprovação da assistência (equipe clínica com registro de conselho) obrigatória
   para agendar (18/11, #705); status automáticos (Pago, Agendado, Concluído, Renegociado, Vencido)
   já aparecem, mas a troca automática está **desligada** em produção (#656, conferido 05/11).
@@ -96,3 +96,50 @@ regras mudaram. O que não tem data de produção aqui é **roadmap** — não p
 Catálogo de atendimento em tela (#659), status automático do orçamento ligado (#656),
 TISS fases 2–4 (#620–#623), app nas lojas (#661/#689), Open Finance (#651, desligado),
 #708 completo, importação de referências oficiais por arquivo de cada editora.
+
+## 6. Atualização de 22/11 a 01/12/2026
+
+Fonte: código `deploy_prd` do rabi-api e do rabi-client (todos os pipelines de produção do período
+publicados) + Swagger de 01/12/2026 (277 operações, só 2 textos mudaram).
+
+**API externa e cadastros**
+- **Serviço — `sessoesOrcamento`** (23/11, `60af8b0f`): nº de sessões que o orçamento traz para o serviço (ex.:
+  6 aplicações). A composição conta **uma vez** (itens não se multiplicam pelas sessões), também no Farol do
+  orçamento. Aceito no `POST/PUT /servicos` (PUT parcial: omitido mantém; `0`/vazio limpa); **não** está no Swagger.
+- **`observacaoAgendamento`** (26/11, `2f46388f`) no serviço e em cada especialidade do colaborador
+  (`especialidades[].observacaoAgendamento`): texto livre que orienta a IA de atendimento, a recepção e o
+  agendamento online ("trazer exames", "só adultos"). Orienta, **não bloqueia**. Fora do Swagger externo.
+- **Colaborador (#708 quase completo, 24–25/11):** `DELETE /colaboradores/{id}` aceita `motivo` (corpo ou
+  `?motivo=`) e guarda autor e histórico; reativar (pela tela) traz de volta grades, empresas e especialidades —
+  grades com conflito de consultório ou vencidas ficam de fora (`naoReativadas`). O `PUT` da API continua **não**
+  reativando colaborador.
+- **Login** (27/11, `b2221523`): `POST /colaboradores/{id}/usuario` agora **vincula** um login que já existe
+  (mesmo e-mail/usuário) ao colaborador; **409** só quando o login já é de **outro** colaborador (a resposta diz qual).
+- **Busca sem acento** (27/11, #709): o Rabi procura nome ignorando acento e maiúscula (paciente, colaborador,
+  serviço, produto, convênio) — `GET /produtos?nome=` já usa isso. Menos "não achei" falso no casamento por nome.
+- **`GET /parametros/desconto`** sem configuração responde **200** `{configurado:false, descontoNivel1..3:0, …}`
+  (antes 404) — 27/11.
+- **Instabilidade em 30/11 de manhã** (processo caía em erro de rota assíncrona; corrigido no mesmo dia): 503 nesse
+  período foi queda, não chave. Limite por IP (1.200/min) foi desligado ~45 min e voltou.
+- Swagger 01/12: `PUT /empresas` = objeto completo, "diferente do `PUT /convenios`, que é parcial" — a contradição
+  que o kit registrava (defeito 23) foi corrigida.
+
+**Regras de tela que afetam a implantação e os testes**
+- **Agendamento "Pendente autorização"** (26/11): só sai desse status com autorização Autorizada/Agendada de
+  **cada** serviço que exige autorização prévia; senão **422** (inclusive confirmação e IA). Confira o "exige
+  autorização" dos serviços no convênio (S10) e inclua o cenário nos testes (S15).
+- **Encaixe** (30/11): a grade passa a respeitar "máx. encaixes por horário" e "tempo mínimo entre encaixes" —
+  preencha de propósito na S09.
+- **Retorno** (23/11): o prazo conta por dia; 30/60/90 dias também valem como 1/2/3 meses (o mais favorável).
+- **NFS-e do agendamento** (28/11): "Gerar NFS-e" usa a mesma empresa da emissão automática (unidade do
+  pagamento antes do local) — o emitente da **unidade** precisa estar configurado (S12).
+- **Descontos** (27/11): sem configuração, a tela avisa com atalho — configure Parâmetros › Descontos (S14).
+- **Glosa com parcela paga** (01/12): a tela não recusa mais; o que já entrou fica e o saldo vira glosa. Ainda
+  **não** há rota de glosa desse tipo na API externa.
+- ⚠️ **"Estornar" uma parcela é devolução em dinheiro** (cria saída de caixa) e **não** reabre a parcela. Não há
+  como desfazer uma baixa errada pela tela nem pela API ("Reabrir parcela", #720, é roadmap) — nunca use Estornar
+  para "corrigir" baixa.
+
+**Roadmap (não prometer):** #720 reabrir parcela/anular estorno; #722 cobrança sem atendimento e glosa sem
+movimento de caixa (e rota externa de glosa); #723–#728 recebimentos/lotes/pré-faturamento; #716–#719
+pré-acolhimento e check-in por QR; app nas lojas.

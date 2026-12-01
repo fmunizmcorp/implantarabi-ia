@@ -15,6 +15,7 @@ Pare na primeira recusa (o `cliente.py` já para). Depois, conforme o tipo:
   `testar_chave.py`.
 - **Chave `rbk_`**: peça a nova ao time Rabi pelo mesmo canal da atual.
 - Recebeu **503**? Espere alguns minutos e tente **uma** vez; persistindo, é o Rabi (status/rede), não a chave.
+  Ex.: na manhã de 30/11/2026 o Rabi ficou instável (corrigido no mesmo dia) — 503 ali foi queda.
 
 Previna: o cabeçalho `X-ApiKey-Expires-At` (UTC) diz quando vence; token sem validade não manda o
 cabeçalho. Detalhe: [../api-externa/chave-e-token.md](../api-externa/chave-e-token.md).

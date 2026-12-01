@@ -1,7 +1,7 @@
 # 00-ESSENCIAL — o mínimo que toda sessão sabe de cor
 
-> **Fonte:** manual oficial https://www.rabisistemas.com.br/manual/ + Swagger https://api.rabisistemas.com.br/external-docs/ (22/11/2026, 277 operações) + código de produção do Rabi (`deploy_prd`, só leitura) + experiência de implantação real · **Conferido em:** 2026-11-22
-> **Vale para:** produção em 22/11/2026 · **Kit:** v0.4.0
+> **Fonte:** manual oficial https://www.rabisistemas.com.br/manual/ + Swagger https://api.rabisistemas.com.br/external-docs/ (22/11/2026, 277 operações) + código de produção do Rabi (`deploy_prd`, só leitura) + experiência de implantação real · **Conferido em:** 2026-12-01
+> **Vale para:** produção em 01/12/2026 · **Kit:** v0.4.1
 >
 > Este arquivo é importado no boot. Todo o resto é lido **sob demanda pelo índice** (`INDICE.md`).
 
@@ -152,13 +152,13 @@ A cada passo concluído: **commit + push na branch da sessão (`claude/...`)**; 
 
 ## 9b. O sistema mudou desde a última vez?
 Clínica que começou antes de novembro/2026: leia `conhecimento/sistema-rabi/novidades-out-nov-2026.md`
-(telas do convênio em modo visualização, Farol com custos, grade × consultório, financeiro) e faça
+(telas do convênio em modo visualização, Farol com custos, grade × consultório, financeiro; §6 = 22/11–01/12) e faça
 uma vez a conferência da FAQ F006 (PUT antigos, sexo invertido pela tela antes de 30/10).
 
 ## 10. Não perder nada que já existe
 Antes de cadastrar qualquer área:
 1. **Leia o que já existe no Rabi** (o cliente pode já ter cadastrado).
-2. Case por nome, CNPJ, CPF ou código.
+2. Case por nome, CNPJ, CPF ou código (o Rabi busca nome sem acento e sem diferenciar maiúscula desde 27/11).
 3. **Nunca duplique.**
 4. **Nunca sobrescreva sem prévia.**
 5. Registre a foto inicial de tudo em `provas/S00/foto-inicial/`.

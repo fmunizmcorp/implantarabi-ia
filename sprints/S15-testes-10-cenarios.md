@@ -101,6 +101,9 @@ Nada é apagado de verdade: tudo fica cancelado ou inativo e listado.
 
 ## Armadilhas desta sprint
 
+- **Cenário extra recomendado (26/11/2026):** agendar um serviço que exige autorização prévia sem autorização →
+  deve ficar "Pendente autorização" e recusar a confirmação (422); com a autorização Autorizada, deve liberar.
+
 - Testar o particular com a tabela interna em mente: o preço vem do convênio
   "Particular".
 - Emitir NFS-e de teste sem saber que é real (o cenário 7 gera nota de verdade):

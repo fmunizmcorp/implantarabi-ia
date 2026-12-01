@@ -57,6 +57,12 @@ OBRIGATORIOS_SERVICO = ("nome", "descricao")
 # Campos novos (13/10/2026) que leituras antigas não trazem: como o PUT de serviço é parcial,
 # omiti-los MANTÉM o valor atual — no modo completo, ficam fora do corpo em vez de dar erro.
 OMITIVEIS_SERVICO = ("documentos", "perfilFiscalId")
+# Campos que o código de produção aceita no POST/PUT /servicos mas o Swagger externo (01/12/2026) não
+# lista — conferidos no rabi-api `deploy_prd`: `sessoesOrcamento` (23/11, `60af8b0f`: nº de sessões que o
+# orçamento traz; a composição conta uma vez; 0/vazio limpa) e `observacaoAgendamento` (26/11,
+# `2f46388f`: texto livre para a IA de atendimento/recepção; orienta, não bloqueia; null limpa).
+# Aceitos só no modo PARCIAL (o modo completo segue o schema do Swagger).
+EXTRAS_ESCRITA_SERVICO = ("sessoesOrcamento", "observacaoAgendamento")
 
 CAMPOS_PRODUTO = (
     "nome", "codigoProduto", "codigoEAN", "codigoNCM", "apresentacao", "contendo", "depositoId",
@@ -448,7 +454,7 @@ def corpo_parcial(recurso: str, mudancas: dict, leitura: Any = None,
         for k in mudancas:
             if k in _LEITURA_SERVICO:
                 prob.append(f"'{k}' é nome de LEITURA; na escrita é '{_LEITURA_SERVICO[k]}'.")
-            elif k not in CAMPOS_SERVICO:
+            elif k not in CAMPOS_SERVICO and k not in EXTRAS_ESCRITA_SERVICO:
                 prob.append(f"'{k}' não existe no schema de escrita de serviço (a API ignoraria).")
     permitidas = set(permitir_lista_vazia)
     for k, v in mudancas.items():

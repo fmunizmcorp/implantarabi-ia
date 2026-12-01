@@ -39,3 +39,8 @@
 - Próximo passo: na 1ª clínica, aplicar a estrutura nova, fazer a conferência F006 ampliada e medir, num PUT real de serviço com só um campo, que o resto ficou intacto (prova antes/depois).
 - Repositório-modelo republicado pela sessão do kit (`implantarabi-modelo-clinica` `e2c4450`, kit 0.4.0; `exportar_modelo.py --checar` PASS; `verificar_vazamento` PASS). O workflow `publicar-modelo` não publica sozinho: falta o secret `MODELO_PUSH_TOKEN`.
 - 2026-12-01: secret `MODELO_PUSH_TOKEN` cadastrado pelo Diretor; workflow `publicar-modelo` testado por disparo manual (run 46749529230) — modelo já igual ao kit 0.4.0. A partir de agora o modelo é publicado sozinho a cada versão. Token registrado (sem valor) em `maestro:credenciais/github-modelo-push-token.md`.
+
+## 2026-12-01 — v0.4.1 — delta do Rabi 22/11→01/12 + Swagger 01/12
+- Pedido do Diretor ("atualizar o modelo com as atualizações do sistema e o swagger"). Fontes: Swagger 01/12 (só 2 textos), código `deploy_prd` (52 commits api + 24 client, pipelines OK), manual.
+- Primeira versão publicada no modelo pelo workflow `publicar-modelo` com o secret `MODELO_PUSH_TOKEN`.
+

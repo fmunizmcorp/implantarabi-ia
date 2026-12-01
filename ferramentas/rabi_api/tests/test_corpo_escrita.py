@@ -323,3 +323,8 @@ def test_produto_com_ean_numerico_na_leitura_orienta_complemento():
     with pytest.raises(CampoDeEscritaAusente, match="complementos"):
         corpo_put_produto(leitura)
     assert corpo_put_produto(leitura, complementos={"codigoEAN": "7891234567895"})["codigoEAN"] == "7891234567895"
+
+
+def test_parcial_aceita_campos_de_servico_fora_do_swagger_conferidos_no_codigo():
+    corpo = corpo_parcial("servicos", {"sessoesOrcamento": 6, "observacaoAgendamento": "Trazer exames"})
+    assert corpo == {"sessoesOrcamento": 6, "observacaoAgendamento": "Trazer exames"}

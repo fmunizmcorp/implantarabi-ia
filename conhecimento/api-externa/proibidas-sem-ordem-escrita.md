@@ -37,6 +37,7 @@ Mesmo com ordem: foto antes → prévia → aprovação **do item** → grava �
 | `POST /faturamento/divergencias/{numeroGuiaMae}/faturar-diferenca` | fatura diferença |
 | `PUT /faturamento/guias/{servicoAtendimentoId}` · `/{guiaMae}/confirmar` | altera/confirma guia de faturamento |
 | `PUT /faturamento/glosas/produto` · `/taxa` · `/servico` | grava resultado de glosa |
+| "Estornar" parcela (tela) | é **devolução em dinheiro** (saída de caixa) e não reabre a parcela; baixa errada **não** se desfaz pela tela nem pela API hoje (#720 roadmap) — nunca "corrigir" com estorno |
 | `POST /financeiro/pagamentos/confirmacao` | **dá baixa** na parcela (Pix/link) — é para o provedor de pagamento, não para a implantação |
 | `POST /financeiro/xml-tiss` | importa XML TISS: registra em título existente **ou cria contas a receber**; reenviar com outro nº de lote = **cobrança em dobro** |
 | `POST /financeiro/xml-tiss/casar-historico` | vincula guias pendentes de XML já importado a atendimentos (efeito no faturamento) |
@@ -83,7 +84,9 @@ de o primeiro sair certo.
 ## 7. Criação de login
 
 `POST /colaboradores/{id}/usuario` cria acesso **de verdade** ao sistema (e-mail + senha,
-mínimo 8 caracteres; `409` = já tem login — não criar outro). Pela resolução do kit, **a IA
+mínimo 8 caracteres). Desde 27/11/2026 um login que já existe (mesmo e-mail) e não pertence a ninguém
+é **vinculado** ao colaborador; `409` = o login já é de **outro** colaborador (a resposta diz qual) — pare e
+pergunte ao dono, nunca crie outro e-mail para contornar. Pela resolução do kit, **a IA
 cria o login** e define a senha inicial, registrando e-mail e senha em
 `credenciais/CREDENCIAIS.md` do repo **privado** — mas só depois de a **lista de quem
 recebe login** estar aprovada pelo dono (quem, com qual e-mail). Perfil de permissão não é

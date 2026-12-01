@@ -141,6 +141,12 @@ em https://www.rabisistemas.com.br/manual/precos/guia-implantador.html#regra-uni
 
 ## Armadilhas desta sprint
 
+- **Novidades de 23–26/11/2026** (código de produção; fora do Swagger): `sessoesOrcamento` (nº de sessões que
+  o orçamento traz — ex.: 6 aplicações; a composição conta uma vez) e `observacaoAgendamento` (texto que orienta a
+  IA de atendimento e a recepção; não bloqueia). Preencha quando o contrato ou o protocolo pedir; no PUT vão pelo
+  `corpo_parcial` (aceitos como campos conferidos no código). Prazo de **retorno** conta por dia (30/60/90 dias
+  valem como 1/2/3 meses).
+
 - **Pai antes do filho:** não dá para apontar ID que não existe; corrigir depois
   exige reenviar a **lista inteira** daquele vínculo.
 - **Lista enviada substitui.** Desde 01–02/10/2026 o PUT é parcial, mas a lista que vai no

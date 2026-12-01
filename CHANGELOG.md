@@ -1,5 +1,21 @@
 # CHANGELOG
 
+## v0.4.1 — 2026-12-01
+O que mudou no Rabi de 22/11 a 01/12/2026 (código `deploy_prd`, pipelines de produção conferidos) e Swagger de 01/12.
+- **Swagger 01/12:** 277 operações; `PUT /empresas` = objeto completo e `PUT /convenios` = parcial agora sem
+  contradição (defeito 23 fechado). Snapshot em `spec/`, rotas regeneradas.
+- **Serviço:** `sessoesOrcamento` (orçamento traz N sessões; composição conta uma vez) e `observacaoAgendamento`
+  (orienta IA de atendimento/recepção) — aceitos no código, fora do Swagger; `corpo_parcial` passou a aceitá-los.
+- **Colaborador:** `observacaoAgendamento` por especialidade; reativação traz grades/empresas/especialidades;
+  `DELETE` com `motivo`; login existente é vinculado (409 só se é de outro colaborador). Grade: limites de encaixe.
+- **Regras:** agendamento "Pendente autorização" até haver autorização de cada serviço que exige (422); retorno por
+  dia; NFS-e do agendamento pela empresa da unidade; `GET /parametros/desconto` sem configuração = 200
+  `configurado:false`; busca sem acento; "Estornar" parcela = devolução em dinheiro, não desfaz baixa.
+- Docs: novidades §6, defeitos, proibidas, ESSENCIAL, F003, S08/S09/S10b/S12/S14/S15. 269 testes.
+- Ação nas clínicas: preencha `sessoesOrcamento` e as observações de agendamento (serviço e especialidade do profissional) quando o contrato ou o protocolo da clínica pedir — pela prévia e pelo ritual de carga.
+- Ação nas clínicas: nunca use "Estornar" para corrigir uma baixa errada (é devolução em dinheiro); registre a pendência e avise o dono.
+- Ação nas clínicas: inclua nos testes (S15) o agendamento de serviço que exige autorização prévia (deve ficar "Pendente autorização").
+
 ## v0.4.0 — 2026-11-22
 Absorve o que mudou no Rabi de 29/09 a 22/11/2026, conferido no **código de produção** (`deploy_prd`,
 só leitura), no **Swagger de 22/11** e em medição da API; e lições da implantação com IA do NotaPlano.
