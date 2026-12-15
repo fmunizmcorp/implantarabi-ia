@@ -13,7 +13,7 @@ clínica inteira usando um token** (`rbt_...`, gerado pela própria clínica —
   com um código de erro que diz o motivo.
 - A chave já carrega **a clínica** (não se informa "tenant" nas chamadas), **as
   permissões** e **a validade**.
-- No Swagger de 22/11/2026: **198 caminhos**, **277 operações** (em 25/09: 191/268),
+- No Swagger de 15/12/2026: **216 caminhos**, **296 operações** (22/11: 198/277; 25/09: 191/268),
   **25 grupos**, **88 permissões**, 155 schemas.
 
 ## 2. Endereços

@@ -95,6 +95,9 @@ DI-1 (contas e caixas), DI-2 (formas de pagamento e taxas de cartão), DI-3
   dono na tela** — a IA lista o que falta e não liga nada que cobre ou emita sozinho
   (`metodologia/licoes-de-implantacao-com-ia.md` §5–§6). Nota de teste é nota **real**.
 - Depósito **inativo** recusa entrada/saída/transferência com 422 (21/10).
+- **Conciliação bancária pela API** (15/12/2026: importar OFX, conciliar, criar lançamento, desfazer) e
+  **correção de baixa** (reabrir parcela / anular estorno, FAQ F012) existem — são rotina do financeiro da clínica,
+  não carga da implantação. Na implantação só mostre ao dono onde ficam e quem terá a permissão.
 
 ## Gravação
 

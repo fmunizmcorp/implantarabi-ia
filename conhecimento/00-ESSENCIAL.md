@@ -1,6 +1,6 @@
 # 00-ESSENCIAL — o mínimo que toda sessão sabe de cor
 
-> **Fonte:** manual oficial https://www.rabisistemas.com.br/manual/ + Swagger https://api.rabisistemas.com.br/external-docs/ (22/11/2026, 277 operações) + código de produção do Rabi (`deploy_prd`, só leitura) + experiência de implantação real · **Conferido em:** 2026-12-01
+> **Fonte:** manual oficial https://www.rabisistemas.com.br/manual/ + Swagger https://api.rabisistemas.com.br/external-docs/ (15/12/2026, 296 operações) + código de produção do Rabi (`deploy_prd`, só leitura) + experiência de implantação real · **Conferido em:** 2026-12-01
 > **Vale para:** produção em 01/12/2026 · **Kit:** v0.4.1
 >
 > Este arquivo é importado no boot. Todo o resto é lido **sob demanda pelo índice** (`INDICE.md`).
@@ -108,7 +108,7 @@ Use sempre `ferramentas/rabi_api/cliente.py`, que já faz tudo isso.
 
 ## 7. Nunca sem ordem escrita do dono
 - **Efeito fiscal:** emitir, cancelar ou substituir NFS-e.
-- **Dinheiro:** movimentação financeira; orçamento com pagamento no ato; confirmação de pagamento, importação de XML TISS e "casar histórico" (rotas novas de nov/2026); conta/caixa só com dados bancários do dono.
+- **Dinheiro:** movimentação financeira; orçamento com pagamento no ato; confirmação de pagamento, importação de XML TISS, "casar histórico", conciliação bancária, glosa e **reabrir parcela / anular estorno** (rotas de nov–dez/2026; FAQ F012); conta/caixa só com dados bancários do dono.
 - **Estoque real:** entrada, saída ou transferência.
 - **Inativação:** todo `DELETE`.
 - **Gravação em massa:** lote sem prévia.

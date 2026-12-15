@@ -1,7 +1,7 @@
-# Rotas — Financeiro (13 operações)
+# Rotas — Financeiro (16 operações)
 
-> **Fonte:** Swagger oficial https://api.rabisistemas.com.br/external-docs/ (snapshot `spec/openapi-2026-12-01.json`) · **Conferido em:** 2026-12-01
-> **Vale para:** produção (Swagger publicado em 2026-12-01) · **Kit:** v0.4.0
+> **Fonte:** Swagger oficial https://api.rabisistemas.com.br/external-docs/ (snapshot `spec/openapi-2026-12-15.json`) · **Conferido em:** 2026-12-15
+> **Vale para:** produção (Swagger publicado em 2026-12-15) · **Kit:** v0.4.1
 
 > Arquivo **gerado** por `ferramentas/rabi_api/gerar_rotas.py` — não edite à mão; rode `python3 ferramentas/rabi_api/atualizar_spec.py` para atualizar. Toda rota pode responder também `401` (chave rejeitada), `403` (chave sem a permissão) e `503` (falha ao validar a chave) — ver [convenções](../convencoes.md) e [chave e token](../chave-e-token.md).
 
@@ -18,6 +18,9 @@
 - `GET /financeiro/contas-caixa/tipos`
 - `GET /financeiro/contas-caixa/{id}`
 - `PUT /financeiro/contas-caixa/{id}`
+- `POST /financeiro/duplicatas/{id}/reabrir`
+- `GET /financeiro/duplicatas/{id}/correcoes`
+- `POST /financeiro/estornos/{id}/anular`
 - `GET /financeiro/movimentacoes/{id}`
 - `PUT /financeiro/movimentacoes/{id}`
 
@@ -296,6 +299,65 @@
 - `400` Corpo vazio/inválido
 - `404` Conta não encontrada
 - `409` Número já usado em outra conta
+
+### `POST /financeiro/duplicatas/{id}/reabrir`
+
+- **Permissão:** `financeiroCorrecao:update` · **Manual:** [op-post-financeiro-duplicatas-id-reabrir](https://www.rabisistemas.com.br/manual/api-externa/referencia-operacao.html#op-post-financeiro-duplicatas-id-reabrir)
+- **Resumo:** Reabrir parcela paga (desfazer baixa feita por engano)
+- **Descrição:** O `responsavelId` precisa ter permissão de **estornar** no financeiro. A parcela volta para **em aberto**: sem valor pago, data, conta caixa, forma de pagamento, quem liquidou e desconto/acréscimos da baixa. **Não lança entrada nem saída de dinheiro** (diferente do Estornar, que é devolução e cria uma saída). Guarda quem, quando, o motivo e a parcela como estava (histórico da parcela e log de auditoria). Vale para contas a receber (paciente e **convênio**) e contas a pagar. Depois, dê a baixa no título certo pelo `PUT /financeiro/movimentacoes/{id}`. Recusada (409, com a explicação): parcela não paga; com estorno lançado (anule antes em `POST /financeiro/estornos/{id}/anular`); baixada pelo Recebimentos de convênio (use o "Estornar baixa" de lá); encerrada por glosa aceita; paga por link de pagamento (Asaas); conciliada com o extrato (desfaça a conciliação antes); em sessão de caixa já conferida (reabra a sessão antes).
+
+| Parâmetro | Onde | Tipo | Obrig. | Observação |
+|---|---|---|---|---|
+| `id` | path | integer | **sim** | id da parcela (duplicata). |
+
+**Corpo** (`application/json`, obrigatório):
+
+| Campo | Tipo | Obrig. | Observação |
+|---|---|---|---|
+| `responsavelId` | integer | **sim** | Colaborador que está fazendo a correção (precisa poder estornar no financeiro). |
+| `motivo` | string | **sim** | mín. caracteres 5 |
+
+**Respostas:**
+- `201` Parcela reaberta — campos: `id`, `duplicataId`, `movimentacaoFinanceiraId`, `motivo`, `reabertoPorId`, `antes`, `versaoParcela`, `versaoMovimentacao`
+- `400` Motivo com menos de 5 caracteres ou responsavelId inválido
+- `404` Parcela não encontrada
+- `409` Parcela não pode ser reaberta (motivo na mensagem)
+
+### `GET /financeiro/duplicatas/{id}/correcoes`
+
+- **Permissão:** `financeiro:read` · **Manual:** [op-get-financeiro-duplicatas-id-correcoes](https://www.rabisistemas.com.br/manual/api-externa/referencia-operacao.html#op-get-financeiro-duplicatas-id-correcoes)
+- **Resumo:** Estornos e reaberturas de uma parcela
+- **Descrição:** Histórico de correção da parcela: estornos lançados (com o `id` usado para anular e a saída criada em `movimentacaoEstornoId`, inclusive os já anulados) e reaberturas (com a parcela como estava em `antes`, valores em centavos). Valor do estorno em reais.
+
+| Parâmetro | Onde | Tipo | Obrig. | Observação |
+|---|---|---|---|---|
+| `id` | path | integer | **sim** | id da parcela (duplicata). |
+
+**Respostas:**
+- `200` Histórico
+
+### `POST /financeiro/estornos/{id}/anular`
+
+- **Permissão:** `financeiroCorrecao:update` · **Manual:** [op-post-financeiro-estornos-id-anular](https://www.rabisistemas.com.br/manual/api-externa/referencia-operacao.html#op-post-financeiro-estornos-id-anular)
+- **Resumo:** Anular estorno lançado por engano
+- **Descrição:** O `responsavelId` precisa ter permissão de **estornar** no financeiro. Inativa a movimentação de saída criada pelo Estornar e as parcelas dela, com motivo, autor e data (nada é apagado), e tira o valor dos saldos e relatórios. A parcela original **continua paga**: se a baixa dela também estava errada, reabra depois em `POST /financeiro/duplicatas/{id}/reabrir`. O `id` é o do estorno (não o da movimentação de saída): veja em `GET /financeiro/duplicatas/{id}/correcoes` da parcela original (campo `estornos[].id`; `movimentacaoEstornoId` é a saída criada). Recusado (409): estorno já anulado; saída conciliada com o extrato; sessão de caixa conferida; estorno que virou crédito do paciente já usado.
+
+| Parâmetro | Onde | Tipo | Obrig. | Observação |
+|---|---|---|---|---|
+| `id` | path | integer | **sim** | id do estorno (estorno_financeiro). |
+
+**Corpo** (`application/json`, obrigatório):
+
+| Campo | Tipo | Obrig. | Observação |
+|---|---|---|---|
+| `responsavelId` | integer | **sim** |  |
+| `motivo` | string | **sim** | mín. caracteres 5 |
+
+**Respostas:**
+- `200` Estorno anulado (registro do estorno com anuladoEm, anuladoPorId e motivoAnulacao)
+- `400` Motivo com menos de 5 caracteres ou responsavelId inválido
+- `404` Estorno não encontrado
+- `409` Estorno não pode ser anulado (motivo na mensagem)
 
 ### `GET /financeiro/movimentacoes/{id}`
 

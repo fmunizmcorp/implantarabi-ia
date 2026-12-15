@@ -33,11 +33,14 @@ Mesmo com ordem: foto antes → prévia → aprovação **do item** → grava �
 |---|---|
 | `POST /financeiro/movimentacoes` (+ `/bulk`), `PUT /financeiro/movimentacoes/{id}` | lança dinheiro; **pode disparar NFS-e automática**; não há exclusão pela API |
 | `POST /orcamentos` com `movimentacaoFinanceira` (pagamento no ato) | gera movimento e pode emitir NFS-e |
-| `POST /faturamento/recebimento/registrar` · `/devolver` | recebimento de guia |
+| `POST /faturamento/recebimento/registrar` · `/devolver` | recebimento de guia (regras de 15/12, #723: `JA_RECEBIDA`, `PEDE_CONFIRMACAO`, devolução exige motivo; histórico em `GET /faturamento/recebimento/{id}/eventos`) |
 | `POST /faturamento/divergencias/{numeroGuiaMae}/faturar-diferenca` | fatura diferença |
 | `PUT /faturamento/guias/{servicoAtendimentoId}` · `/{guiaMae}/confirmar` | altera/confirma guia de faturamento |
 | `PUT /faturamento/glosas/produto` · `/taxa` · `/servico` | grava resultado de glosa |
-| "Estornar" parcela (tela) | é **devolução em dinheiro** (saída de caixa) e não reabre a parcela; baixa errada **não** se desfaz pela tela nem pela API hoje (#720 roadmap) — nunca "corrigir" com estorno |
+| "Estornar" parcela (tela) | é **devolução em dinheiro** (saída de caixa) e não reabre a parcela — nunca "corrigir" baixa com estorno |
+| `POST /financeiro/duplicatas/{id}/reabrir`, `POST /financeiro/estornos/{id}/anular` | **desfazem** baixa/estorno lançado por engano (Swagger 15/12, #720; permissão `financeiroCorrecao:update` + `responsavelId` que pode estornar) — só com ordem escrita, foto antes/depois (FAQ F012) |
+| `/financeiro/conciliacao-bancaria/*` (importar OFX, conciliar, vincular, criar lançamento, desfazer, ignorar, trocar conta caixa) | conciliação bancária (15/12): mexe em baixa de título de convênio e cria lançamento pago — rotina do financeiro da clínica, **não** é carga da implantação |
+| `POST /faturamento/glosas`, `POST /faturamento/glosas/itens` | decisão e lançamento de glosa pela API (15/12, #722): "Aceito" encerra o saldo como glosa aceita — faturamento, só com ordem |
 | `POST /financeiro/pagamentos/confirmacao` | **dá baixa** na parcela (Pix/link) — é para o provedor de pagamento, não para a implantação |
 | `POST /financeiro/xml-tiss` | importa XML TISS: registra em título existente **ou cria contas a receber**; reenviar com outro nº de lote = **cobrança em dobro** |
 | `POST /financeiro/xml-tiss/casar-historico` | vincula guias pendentes de XML já importado a atendimentos (efeito no faturamento) |

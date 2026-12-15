@@ -45,6 +45,7 @@ CV-1 (contrato e aditivos), CV-3 (regra de materiais e medicamentos), CV-4
 | Prazo de pagamento (dias) | `prazoPagamento` | não | cláusula de pagamento | — | "Em quantos dias o <convênio> paga depois de receber as guias?" |
 | Prazo de retorno sem nova cobrança (dias) | `prazoRetorno` | não | cláusula de consulta/retorno | — | "Em quantos dias o retorno não é cobrado de novo?" |
 | Prazo de entrega de guias (dias) | `prazoLimiteEntregaGuias` | não | cláusula de faturamento | — | — |
+| Código da clínica na operadora (por contrato) | `codigoPrestadorNaOperadora` (até 14 caracteres; novo em 15/12/2026, #737) | não | contrato, carta de credenciamento, portal da operadora | vazio = usa o código da operadora | "Neste convênio a clínica tem um código de prestador próprio (o que vai na guia/XML)?" |
 | Prazo de recurso de glosa / pagamento do recurso | `prazoRecursoGlosa`, `prazoPagamentoRecursoGlosa` | não | cláusula de glosa | — | "Quantos dias a clínica tem para recorrer de uma glosa?" |
 | Prazo de autorização (dias) | `prazoAutorizacao` | não | cláusula de autorização | — | — |
 | Fator K geral | `fatorK` (unidade e efeito **não confirmados**; o que vale no cálculo é o Fator K da política ou da linha) | não | anexo de materiais | — | "O contrato fala em fator K, inflator ou deflator? Qual o percentual?" |

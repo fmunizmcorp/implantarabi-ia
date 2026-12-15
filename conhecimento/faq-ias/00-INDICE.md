@@ -27,6 +27,7 @@ Não achou? Resolva como der, e registre o caso como aprendizado tipo `api`
 | [F009](F009-grade-recusada-consultorio-ocupado.md) | grades · recusa · consultório ocupado | regra do Rabi (18/11) |
 | [F010](F010-422-status-automatico-orcamento.md) | PUT /orcamentos/status · 422/409 | regra do Rabi — só com ordem escrita |
 | [F011](F011-convenio-modo-visualizacao.md) | tela do convênio · "não edita / não salvou" | comportamento da tela (29/09–02/10) |
+| [F012](F012-baixa-ou-estorno-errado.md) | baixa/estorno lançado por engano · reabrir/anular · 409/403 | disponível pela API desde 15/12 (#720) — só com ordem escrita |
 
 Formato de cada entrada: cabeçalho com **Rotas / Status HTTP / Mensagem contém**
 (usados pela busca; alternativas separadas por `|`), **Causa** (confirmada ou hipótese,

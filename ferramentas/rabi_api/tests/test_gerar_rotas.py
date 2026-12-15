@@ -82,3 +82,15 @@ def test_spec_de_22_11_tem_277_operacoes_e_rotas_novas(tmp_path):
         assert nova in ops
     for arq in glob.glob(os.path.join(tmp_path, "*.md")):
         assert os.path.getsize(arq) <= 40 * 1024, arq
+
+
+def test_spec_de_15_12_tem_296_operacoes_e_rotas_de_correcao(tmp_path):
+    spec = os.path.join(gerar_rotas.PASTA_SPEC, "openapi-2026-12-15.json")
+    r = gerar_rotas.gerar(spec, str(tmp_path))
+    assert r["total"] == 296 and r["caminhos"] == 216
+    ops = {f"{m.upper()} {p}" for _, m, p, _ in gerar_rotas.operacoes(json.load(open(spec, encoding="utf-8")))}
+    for nova in ("POST /financeiro/duplicatas/{id}/reabrir", "POST /financeiro/estornos/{id}/anular",
+                 "POST /faturamento/glosas", "POST /financeiro/conciliacao-bancaria/extratos"):
+        assert nova in ops
+    for arq in glob.glob(os.path.join(tmp_path, "*.md")):
+        assert os.path.getsize(arq) <= 40 * 1024, arq

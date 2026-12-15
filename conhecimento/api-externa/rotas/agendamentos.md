@@ -1,7 +1,7 @@
 # Rotas — Agendamentos (8 operações)
 
-> **Fonte:** Swagger oficial https://api.rabisistemas.com.br/external-docs/ (snapshot `spec/openapi-2026-12-01.json`) · **Conferido em:** 2026-12-01
-> **Vale para:** produção (Swagger publicado em 2026-12-01) · **Kit:** v0.4.0
+> **Fonte:** Swagger oficial https://api.rabisistemas.com.br/external-docs/ (snapshot `spec/openapi-2026-12-15.json`) · **Conferido em:** 2026-12-15
+> **Vale para:** produção (Swagger publicado em 2026-12-15) · **Kit:** v0.4.1
 
 > Arquivo **gerado** por `ferramentas/rabi_api/gerar_rotas.py` — não edite à mão; rode `python3 ferramentas/rabi_api/atualizar_spec.py` para atualizar. Toda rota pode responder também `401` (chave rejeitada), `403` (chave sem a permissão) e `503` (falha ao validar a chave) — ver [convenções](../convencoes.md) e [chave e token](../chave-e-token.md).
 
@@ -64,10 +64,15 @@
 
 - **Permissão:** `agendamento:read` · **Manual:** [op-get-agendamentos-motivo-cancelamento](https://www.rabisistemas.com.br/manual/api-externa/referencia-operacao.html#op-get-agendamentos-motivo-cancelamento)
 - **Resumo:** Listar motivos de cancelamento
-- **Descrição:** Necessário para escolher `motivoCancelamentoId` ao cancelar. **Bug conhecido:** em erro de banco, o use case não lança — devolve o número `401` como "resultado", e a rota responde **200 com corpo `401`** (número cru) em vez de um erro HTTP de verdade. Reportado ao time.
+- **Descrição:** Necessário para escolher `motivoCancelamentoId` ao cancelar. Devolve só os motivos ativos, ordenados por origem e ordem. Cada motivo tem `origem` (quem pediu o cancelamento: `PACIENTE`, `PROFISSIONAL` ou `CLINICA`; nulo em motivo antigo) e `exigeDescricao` (quando `true`, mande o texto em `descricao` ao cancelar). A origem do cancelamento é a do motivo enviado.
+
+| Parâmetro | Onde | Tipo | Obrig. | Observação |
+|---|---|---|---|---|
+| `origem` | query | string | não | valores: `PACIENTE`, `PROFISSIONAL`, `CLINICA`; Filtra os motivos de uma origem. |
 
 **Respostas:**
-- `200` Envelope de lista padrão (`page:1`, `pageSize:total`, sem paginação real). Ver bug acima sobre o corpo `401`. — um de: campos: `dados`, `page`, `pageSize`, `total`, `totalPages`; item de `dados`: `id`, `descricao` \\| integer
+- `200` Envelope de lista padrão (`page:1`, `pageSize:total`, sem paginação real). — campos: `dados`, `page`, `pageSize`, `total`, `totalPages`; item de `dados`: `id`, `descricao`, `origem`, `ativo`, `ordem`, `exigeDescricao`
+- `400` `origem` inválida.
 
 ### `GET /agendamentos`
 
@@ -99,7 +104,7 @@
 | Campo | Tipo | Obrig. | Observação |
 |---|---|---|---|
 | `responsavelId` | integer | **sim** | ID de um colaborador já cadastrado. |
-| `paciente` | objeto | **sim** |  |
+| `paciente` | objeto | **sim** | Paciente já cadastrado, só pelo `id`. O agendamento apenas referencia o paciente: cadastro, CPF, contatos e endereço não são alterados (para alterar, use `PUT… |
 | `paciente.id` | string | **sim** |  |
 | `local` | objeto | não |  |
 | `local.id` | integer | não |  |
@@ -116,7 +121,7 @@
 | `procedimentos[].colaboradorId` | integer | não | aceita null |
 | `procedimentos[].horarioInicio` | string | não | aceita null |
 | `procedimentos[].horarioFim` | string | não | aceita null |
-| `contatos` | lista de objeto | não |  |
+| `contatos` | lista de objeto | não | Ignorado quando `paciente.id` é informado — os contatos do paciente não são alterados pelo agendamento. |
 | `contatos[].email` | string | não |  |
 | `contatos[].celular` | string | não |  |
 | `repetir` | boolean | não | padrão `False` |
@@ -124,7 +129,8 @@
 
 **Respostas:**
 - `201` Agendamento criado — campos: `id`, `pacienteId`, `statusId`, `dataAgendamento`
-- `400` Pagamento no ato não é suportado por esta API, ou responsavelId ausente/inválido
+- `400` Pagamento no ato não é suportado por esta API, ou responsavelId ausente/inválido, ou paciente.id inválido
+- `404` Paciente não encontrado
 - `409` Conflito de horário/farol de rentabilidade bloqueando a criação
 
 ### `GET /agendamentos/{id}`

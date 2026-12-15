@@ -1,7 +1,7 @@
-# Rotas — Faturamento (24 operações)
+# Rotas — Faturamento (29 operações)
 
-> **Fonte:** Swagger oficial https://api.rabisistemas.com.br/external-docs/ (snapshot `spec/openapi-2026-12-01.json`) · **Conferido em:** 2026-12-01
-> **Vale para:** produção (Swagger publicado em 2026-12-01) · **Kit:** v0.4.0
+> **Fonte:** Swagger oficial https://api.rabisistemas.com.br/external-docs/ (snapshot `spec/openapi-2026-12-15.json`) · **Conferido em:** 2026-12-15
+> **Vale para:** produção (Swagger publicado em 2026-12-15) · **Kit:** v0.4.1
 
 > Arquivo **gerado** por `ferramentas/rabi_api/gerar_rotas.py` — não edite à mão; rode `python3 ferramentas/rabi_api/atualizar_spec.py` para atualizar. Toda rota pode responder também `401` (chave rejeitada), `403` (chave sem a permissão) e `503` (falha ao validar a chave) — ver [convenções](../convencoes.md) e [chave e token](../chave-e-token.md).
 
@@ -22,9 +22,14 @@
 - `POST /faturamento/divergencias/{numeroGuiaMae}/faturar-diferenca`
 - `GET /faturamento/recebimento`
 - `GET /faturamento/recebimento/opcoes`
+- `GET /faturamento/recebimento/{id}/eventos`
 - `POST /faturamento/recebimento/registrar`
 - `POST /faturamento/recebimento/devolver`
 - `GET /faturamento/glosas`
+- `POST /faturamento/glosas`
+- `POST /faturamento/glosas/itens`
+- `GET /faturamento/glosas/decisao/status`
+- `GET /faturamento/glosas/decisao/motivos`
 - `GET /faturamento/glosas/guia/{guiaMae}`
 - `GET /faturamento/glosas/status`
 - `GET /faturamento/glosas/motivos`
@@ -236,41 +241,62 @@
 **Respostas:**
 - `200` Opções (valores distintos já cadastrados) — campos: `colaboradores`, `convenios`, `servicos`, `statusGuia`, `numeroGuias`, `pacientes`
 
+### `GET /faturamento/recebimento/{id}/eventos`
+
+- **Permissão:** `faturamento:read` · **Manual:** [op-get-faturamento-recebimento-id-eventos](https://www.rabisistemas.com.br/manual/api-externa/referencia-operacao.html#op-get-faturamento-recebimento-id-eventos)
+- **Resumo:** Histórico de uma guia no recebimento (#723)
+- **Descrição:** Cada recebimento e devolução da linha, do mais antigo ao mais novo. `origem`: TELA, API ou MIGRACAO (registro que existia antes do histórico).
+
+| Parâmetro | Onde | Tipo | Obrig. | Observação |
+|---|---|---|---|---|
+| `id` | path | integer | **sim** | id da linha do recebimento (campo `id` da listagem) |
+
+**Respostas:**
+- `200` Eventos — lista crua: `id`, `statusRecebimento`, `colaborador`, `origem`, `motivo`, `data`
+
 ### `POST /faturamento/recebimento/registrar`
 
 - **Permissão:** `faturamento:create` · **Manual:** [op-post-faturamento-recebimento-registrar](https://www.rabisistemas.com.br/manual/api-externa/referencia-operacao.html#op-post-faturamento-recebimento-registrar)
 - **Resumo:** Registrar recebimento físico de guias
+- **Descrição:** Regras (#723): a guia precisa existir (`servicoAtendimentoId`) e o `codigoLido` tem de ser o nº da guia ou da guia mãe; guia anulada, com atendimento cancelado ou não concluído é recusada; guia já recebida não é gravada de novo (`JA_RECEBIDA`); guia devolvida só é recebida de novo com `confirmarRecebimentoDevolvida: true` (senão `PEDE_CONFIRMACAO`). Cada gravação vira um evento no histórico (origem API). Registro por nº da guia + convênio.
 
 **Corpo** (`application/json`, obrigatório):
 
 | Campo | Tipo | Obrig. | Observação |
 |---|---|---|---|
 | `responsavelId` | integer | **sim** |  |
-| `guias` | lista de objeto | **sim** |  |
-| `guias[].codigoLido` | string | não |  |
-| `guias[].servicoAtendimentoId` | integer | não | aceita null |
+| `guias` | lista de objeto | **sim** | máx. itens 500 |
+| `guias[].codigoLido` | string | **sim** |  |
+| `guias[].servicoAtendimentoId` | integer | **sim** |  |
+| `guias[].confirmarRecebimentoDevolvida` | boolean | não |  |
 
 **Respostas:**
-- `201` Corpo simples — não ecoa ids nem quantas guias foram processadas. — campos: `message`
-- `400` Nenhuma guia informada, ou responsavelId ausente/inválido
+- `200` Nada gravado, só avisos (já recebida, pede confirmação). — campos: `message`, `gravadas`, `recusadas`, `jaRecebidas`, `pedemConfirmacao`, `resultados`; item de `resultados`: `codigoLido`, `servicoAtendimentoId`, `situacao`, `gravada`, `mensagem`
+- `201` Ao menos uma guia gravada. `resultados` traz cada guia. — campos: `message`, `gravadas`, `recusadas`, `jaRecebidas`, `pedemConfirmacao`, `resultados`; item de `resultados`: `codigoLido`, `servicoAtendimentoId`, `situacao`, `gravada`, `mensagem`
+- `400` Nenhuma guia informada, mais de 500, ou responsavelId ausente/inválido
+- `422` Todas as guias recusadas.
 
 ### `POST /faturamento/recebimento/devolver`
 
 - **Permissão:** `faturamento:update` · **Manual:** [op-post-faturamento-recebimento-devolver](https://www.rabisistemas.com.br/manual/api-externa/referencia-operacao.html#op-post-faturamento-recebimento-devolver)
 - **Resumo:** Registrar devolução de guias
+- **Descrição:** Regras (#723): motivo obrigatório (`motivo` geral ou por guia); só devolve guia registrada como recebida; guia em lote, faturada, com XML gerado, enviada ou com conta a receber não pode ser devolvida. Cada devolução vira um evento no histórico, com o motivo.
 
 **Corpo** (`application/json`, obrigatório):
 
 | Campo | Tipo | Obrig. | Observação |
 |---|---|---|---|
 | `responsavelId` | integer | **sim** |  |
-| `guias` | lista de objeto | **sim** |  |
-| `guias[].codigoLido` | string | não |  |
-| `guias[].servicoAtendimentoId` | integer | não | aceita null |
+| `motivo` | string | não |  |
+| `guias` | lista de objeto | **sim** | máx. itens 500 |
+| `guias[].codigoLido` | string | **sim** |  |
+| `guias[].servicoAtendimentoId` | integer | **sim** |  |
+| `guias[].motivo` | string | não |  |
 
 **Respostas:**
-- `200` Corpo simples — não ecoa ids nem quantas guias foram processadas. — campos: `message`
-- `400` Nenhuma guia informada, ou responsavelId ausente/inválido
+- `200` Ao menos uma guia devolvida, ou só avisos. `resultados` traz cada guia. — campos: `message`, `gravadas`, `recusadas`, `jaRecebidas`, `pedemConfirmacao`, `resultados`; item de `resultados`: `codigoLido`, `servicoAtendimentoId`, `situacao`, `gravada`, `mensagem`
+- `400` Nenhuma guia informada, mais de 500, ou responsavelId ausente/inválido
+- `422` Todas as guias recusadas.
 
 ### `GET /faturamento/glosas`
 
@@ -279,6 +305,88 @@
 
 **Respostas:**
 - `200` Lista de itens — campos: `dados`, `page`, `pageSize`, `total`, `totalPages`; item de `dados`: `numeroLote`, `valorTotal`, `status`, `convenio`, `dataAtendimento`, `guiaMae`
+
+### `POST /faturamento/glosas`
+
+- **Permissão:** `glosa:update` · **Manual:** [op-post-faturamento-glosas](https://www.rabisistemas.com.br/manual/api-externa/referencia-operacao.html#op-post-faturamento-glosas)
+- **Resumo:** Gravar a decisão da glosa por item (aceitar, recorrer, negar) — uma cobrança ou lote
+- **Descrição:** Valores em **reais**. Mesmas regras da tela Faturamento › Glosas. **Aceito (3)** encerra o saldo em aberto da cobrança como *glosa aceita*: a parcela fica paga com valor pago 0, desconto = glosa, sem conta caixa nem forma de pagamento — não é recebimento e não entra em caixa. Parte aceita e parte em recurso: a parcela é desdobrada e o resto segue em aberto. **Em recurso (2)** e **Negado (4)** só gravam o item. Transições: Não tratado → qualquer; Em recurso → Aceito ou Negado; Aceito e Negado são finais. Cobrança com parcela já paga: a parcela paga nunca muda; a soma de `valorPago` dos itens tem que bater com o que as parcelas já receberam, e a glosa aceita não pode passar do saldo em aberto (409 com os valores). Cobrança sem atendimento ligado é aceita (grava pelo item; Em recurso fica só no item). **Idempotente:** reenviar o mesmo conteúdo responde `SEM_ALTERACAO` sem gravar. **Lote:** envie `{ cobrancas: [...] }` (até 200) — uma transação por cobrança, resposta **207** com o resultado de cada uma. Cada gravação fica no log de auditoria (antes/depois, autor API_EXTERNA).
+
+**Corpo** (`application/json`, obrigatório):
+
+| Campo | Tipo | Obrig. | Observação |
+|---|---|---|---|
+| `(opção 1)` | objeto | não |  |
+| `movimentacaoFinanceiraId` | integer | não | Id da cobrança (movimentação financeira) |
+| `version` | integer | não | Versão lida (opcional). Diferente da gravada = 409. |
+| `itens` | lista de objeto | não |  |
+| `itens[].registroFinanceiroId` | integer | não | Id do item da cobrança (RegistroFinanceiro) |
+| `itens[].statusGlosaId` | integer | não | valores: `1`, `2`, `3`, `4`; 1 Não tratado, 2 Em recurso, 3 Aceito, 4 Negado (GET /faturamento/glosas/decisao/status) |
+| `itens[].motivoGlosaId` | integer | não | Tabela 38 TISS (GET /faturamento/glosas/decisao/motivos). Obrigatório fora de Não tratado. |
+| `itens[].valorPago` | number | não | Reais: quanto o convênio pagou do item |
+| `itens[].valorGlosado` | number | não | Reais (opcional). Se vier, tem que ser o faturado do item menos valorPago. |
+| `itens[].justificativa` | string | não |  |
+| `(opção 2)` | objeto | não |  |
+| `cobrancas` | lista de objeto | não | máx. itens 200 |
+| `cobrancas[].movimentacaoFinanceiraId` | integer | não | Id da cobrança (movimentação financeira) |
+| `cobrancas[].version` | integer | não | Versão lida (opcional). Diferente da gravada = 409. |
+| `cobrancas[].itens` | lista de objeto | não |  |
+| `cobrancas[].itens[].registroFinanceiroId` | integer | não | Id do item da cobrança (RegistroFinanceiro) |
+| `cobrancas[].itens[].statusGlosaId` | integer | não | valores: `1`, `2`, `3`, `4`; 1 Não tratado, 2 Em recurso, 3 Aceito, 4 Negado (GET /faturamento/glosas/decisao/status) |
+| `cobrancas[].itens[].motivoGlosaId` | integer | não | Tabela 38 TISS (GET /faturamento/glosas/decisao/motivos). Obrigatório fora de Não tratado. |
+| `cobrancas[].itens[].valorPago` | number | não | Reais: quanto o convênio pagou do item |
+| `cobrancas[].itens[].valorGlosado` | number | não | Reais (opcional). Se vier, tem que ser o faturado do item menos valorPago. |
+| `cobrancas[].itens[].justificativa` | string | não |  |
+
+**Respostas:**
+- `200` Uma cobrança: GRAVADO ou SEM_ALTERACAO — campos: `movimentacaoFinanceiraId`, `status`, `http`, `mensagem`
+- `207` Lote: resultado de cada cobrança — campos: `resultados`; item de `resultados`: `movimentacaoFinanceiraId`, `status`, `http`, `mensagem`
+- `400` Item fora da cobrança, valor pago maior que o faturado, motivo ausente/inexistente
+- `409` Transição não permitida, versão desatualizada, pago dos itens não bate com as parcelas ou glosa aceita maior que o aberto
+
+### `POST /faturamento/glosas/itens`
+
+- **Permissão:** `glosa:update` · **Manual:** [op-post-faturamento-glosas-itens](https://www.rabisistemas.com.br/manual/api-externa/referencia-operacao.html#op-post-faturamento-glosas-itens)
+- **Resumo:** Glosar itens de uma cobrança (lançar a glosa, Não tratado) — uma cobrança ou lote
+- **Descrição:** Valores em **reais**. Mesmo efeito do botão *Glosar* do Registro Financeiro: grava no item o valor glosado, o motivo (Tabela 38 TISS) e a observação, com status **Não tratado**. **Não mexe em parcela** — o saldo só é encerrado quando a glosa é aceita (`POST /faturamento/glosas` com `statusGlosaId` 3). Vale com a cobrança já paga. `valorGlosado` é o **total** glosado do item (não o acréscimo): igual ao gravado responde `SEM_ALTERACAO`; maior lança só a diferença; menor responde 409. Por isso o lote pode ser reenviado sem dobrar. Item com glosa já tratada (Em recurso, Aceito, Negado) não recebe glosa nova por aqui (409). Soma da glosa acima do faturado do item: 400. **Lote:** `{ cobrancas: [...] }` (até 200) — uma transação por cobrança, resposta **207**.
+
+**Corpo** (`application/json`, obrigatório):
+
+| Campo | Tipo | Obrig. | Observação |
+|---|---|---|---|
+| `(opção 1)` | objeto | não |  |
+| `movimentacaoFinanceiraId` | integer | não |  |
+| `itens` | lista de objeto | não |  |
+| `itens[].registroFinanceiroId` | integer | não |  |
+| `itens[].valorGlosado` | number | não | Reais: total glosado do item |
+| `itens[].motivoGlosaId` | integer | não | GET /faturamento/glosas/decisao/motivos |
+| `itens[].observacao` | string | não |  |
+| `(opção 2)` | objeto | não |  |
+| `cobrancas` | lista de objeto | não | máx. itens 200 |
+
+**Respostas:**
+- `200` Uma cobrança: GRAVADO ou SEM_ALTERACAO — campos: `movimentacaoFinanceiraId`, `status`, `mensagem`
+- `207` Lote: resultado de cada cobrança (GRAVADO, SEM_ALTERACAO ou ERRO com http e mensagem)
+- `400` Item fora da cobrança, item repetido, glosa acima do faturado ou motivo inexistente
+- `409` valorGlosado menor que o já glosado, ou glosa do item já tratada
+
+### `GET /faturamento/glosas/decisao/status`
+
+- **Permissão:** `glosa:read` · **Manual:** [op-get-faturamento-glosas-decisao-status](https://www.rabisistemas.com.br/manual/api-externa/referencia-operacao.html#op-get-faturamento-glosas-decisao-status)
+- **Resumo:** Status da decisão de glosa
+- **Descrição:** 1 Não tratado, 2 Em recurso, 3 Aceito, 4 Negado.
+
+**Respostas:**
+- `200` Lista — lista crua: `id`, `descricao`
+
+### `GET /faturamento/glosas/decisao/motivos`
+
+- **Permissão:** `glosa:read` · **Manual:** [op-get-faturamento-glosas-decisao-motivos](https://www.rabisistemas.com.br/manual/api-externa/referencia-operacao.html#op-get-faturamento-glosas-decisao-motivos)
+- **Resumo:** Motivos de glosa (Tabela 38 TISS)
+- **Descrição:** Id usado em `motivoGlosaId` no POST /faturamento/glosas.
+
+**Respostas:**
+- `200` Lista — lista crua: `id`, `codigo`, `nome`
 
 ### `GET /faturamento/glosas/guia/{guiaMae}`
 

@@ -128,6 +128,9 @@ Matriz de partida (o manual indica e a clínica refina por ação):
   escrito.
 - PUT parcial de parâmetro gravando `null` em vínculos (os PUT de `/parametros/*` **não** declaram
   parcial: objeto completo).
+- **Permissões novas de 15/12/2026** (`financeiroCorrecao:update`, `glosa:read/update`): ficam **fora** do token
+  de implantação; no Rabi, quem reabre parcela/anula estorno precisa da permissão de **estornar** no financeiro —
+  dê só a quem o dono indicar.
 - **Token de implantação mínimo:** ao fechar a implantação, retire do `rbt_` as permissões que não
   serão usadas na manutenção — em especial `*:delete`, NFS-e e financeiro — ou revogue
   (`metodologia/licoes-de-implantacao-com-ia.md` §1).

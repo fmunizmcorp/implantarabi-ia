@@ -165,6 +165,10 @@ tem catálogo próprio: `empresa:*` não dá acesso a `convenio` nem a `local`.
 **Opcionais** (saldo inicial de estoque, movimentação financeira, parâmetros pela API):
 `estoque:read/create` · `financeiro:read/create` · `parametro:read/update`.
 
+**Nunca no token de implantação** (só com ordem escrita, liberadas para o ato e retiradas depois):
+`financeiroCorrecao:update` (reabrir parcela, anular estorno — 15/12/2026), `glosa:update` (decisão e
+lançamento de glosa), as de `*:delete`, NFS-e e `financeiro:update` (conciliação bancária).
+
 **Para o modo Diagnóstico (só leitura), recomendado pelo kit:** todas as `:read` (25
 recursos) — é o que o `testar_chave.py` confere.
 

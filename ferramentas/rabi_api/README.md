@@ -105,4 +105,4 @@ Se o proxy exigir certificado próprio, defina `SSL_CERT_FILE`.
 python3 -m pytest ferramentas/rabi_api -q
 ```
 Servidor HTTP falso local (sem rede): envelopes, paginação, 207, 429, 401/403/503, corpo
-vazio, máscara; e o gerador conferindo as 268 operações (spec de 25/09) e as 277 (spec de 22/11).
+vazio, máscara; e o gerador conferindo as 268 operações (spec de 25/09) e as 277 (22/11) e 296 (15/12) (spec de 22/11).

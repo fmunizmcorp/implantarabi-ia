@@ -1,7 +1,7 @@
 # Índice das rotas da API externa
 
-> **Fonte:** Swagger oficial https://api.rabisistemas.com.br/external-docs/ (snapshot `spec/openapi-2026-12-01.json`) · **Conferido em:** 2026-12-01
-> **Vale para:** produção (Swagger publicado em 2026-12-01) · **Kit:** v0.4.0
+> **Fonte:** Swagger oficial https://api.rabisistemas.com.br/external-docs/ (snapshot `spec/openapi-2026-12-15.json`) · **Conferido em:** 2026-12-15
+> **Vale para:** produção (Swagger publicado em 2026-12-15) · **Kit:** v0.4.1
 
 > Arquivo **gerado** por `ferramentas/rabi_api/gerar_rotas.py` — não edite à mão; rode `python3 ferramentas/rabi_api/atualizar_spec.py` para atualizar. Toda rota pode responder também `401` (chave rejeitada), `403` (chave sem a permissão) e `503` (falha ao validar a chave) — ver [convenções](../convencoes.md) e [chave e token](../chave-e-token.md).
 
@@ -25,15 +25,16 @@ Um arquivo por grupo (tag) do Swagger, na ordem do roteiro de implantação do m
 | 14 | Convênios | 22 | [convenios-parte-1.md](convenios-parte-1.md) · [convenios-parte-2.md](convenios-parte-2.md) | [referencia-cadastros.html](https://www.rabisistemas.com.br/manual/api-externa/referencia-cadastros.html#grupo-convenios) |
 | 15 | Grade de Colaborador | 7 | [grade-de-colaborador.md](grade-de-colaborador.md) | [referencia-cadastros.html](https://www.rabisistemas.com.br/manual/api-externa/referencia-cadastros.html#grupo-grade-colaborador) |
 | 16 | Grade de Equipamento | 5 | [grade-de-equipamento.md](grade-de-equipamento.md) | [referencia-cadastros.html](https://www.rabisistemas.com.br/manual/api-externa/referencia-cadastros.html#grupo-grade-equipamento) |
-| 17 | Financeiro | 13 | [financeiro.md](financeiro.md) | [referencia-operacao.html](https://www.rabisistemas.com.br/manual/api-externa/referencia-operacao.html#grupo-financeiro) |
+| 17 | Financeiro | 16 | [financeiro.md](financeiro.md) | [referencia-operacao.html](https://www.rabisistemas.com.br/manual/api-externa/referencia-operacao.html#grupo-financeiro) |
 | 18 | Estoque | 12 | [estoque.md](estoque.md) | [referencia-operacao.html](https://www.rabisistemas.com.br/manual/api-externa/referencia-operacao.html#grupo-estoque) |
 | 19 | Pacientes | 11 | [pacientes.md](pacientes.md) | [referencia-cadastros.html](https://www.rabisistemas.com.br/manual/api-externa/referencia-cadastros.html#grupo-pacientes) |
 | 20 | Parâmetros | 45 | [parametros-parte-1.md](parametros-parte-1.md) · [parametros-parte-2.md](parametros-parte-2.md) | [referencia-parametros.html](https://www.rabisistemas.com.br/manual/api-externa/referencia-parametros.html#grupo-parametros) |
 | 21 | Agendamentos | 8 | [agendamentos.md](agendamentos.md) | [referencia-operacao.html](https://www.rabisistemas.com.br/manual/api-externa/referencia-operacao.html#grupo-agendamentos) |
 | 22 | Orçamentos | 10 | [orcamentos.md](orcamentos.md) | [referencia-operacao.html](https://www.rabisistemas.com.br/manual/api-externa/referencia-operacao.html#grupo-orcamentos) |
 | 23 | Atendimentos | 6 | [atendimentos.md](atendimentos.md) | [referencia-operacao.html](https://www.rabisistemas.com.br/manual/api-externa/referencia-operacao.html#grupo-atendimentos) |
-| 24 | Faturamento | 24 | [faturamento.md](faturamento.md) | [referencia-operacao.html](https://www.rabisistemas.com.br/manual/api-externa/referencia-operacao.html#grupo-faturamento) |
+| 24 | Faturamento | 29 | [faturamento.md](faturamento.md) | [referencia-operacao.html](https://www.rabisistemas.com.br/manual/api-externa/referencia-operacao.html#grupo-faturamento) |
 | 25 | NFS-e | 28 | [nfse.md](nfse.md) | [referencia-operacao.html](https://www.rabisistemas.com.br/manual/api-externa/referencia-operacao.html#grupo-nfse) |
-| | **Total** | **277** | 27 arquivos | 198 caminhos |
+| 26 | Conciliação bancária | 11 | [conciliacao-bancaria.md](conciliacao-bancaria.md) | [index.html](https://www.rabisistemas.com.br/manual/api-externa/index.html#grupo-conciliacao-bancaria) |
+| | **Total** | **296** | 28 arquivos | 216 caminhos |
 
-**Conferência:** soma das operações = **277** (esperado no Swagger de 25/09/2026: 268); caminhos = **198** (esperado: 191).
+**Conferência:** soma das operações = **296** (esperado no Swagger de 25/09/2026: 268); caminhos = **216** (esperado: 191).
