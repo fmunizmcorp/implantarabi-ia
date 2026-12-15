@@ -20,6 +20,7 @@
 | `POST /agendamentos` | sem contatos, desativava/quebrava os contatos do paciente | conferir contatos dos pacientes agendados pela API |
 | `PUT /faturamento/glosas/*` | sem `motivoGlosado`, conectava um motivo qualquer | conferir o motivo das glosas lançadas pela API |
 | `POST/PUT/DELETE /grades-equipamento` | 500 **depois** de gravar | reler as grades (a gravação costumava estar lá) |
+| Glosa **aceita** (tela ou API) antes de 14/12/2026 | podia ficar gravada como **paga** (corrigido 14/12; o Rabi tem rotina interna de correção) | ler as glosas aceitas (`GET` de glosas/recebimentos do faturamento) e comparar com o extrato; se uma aparece como recebida sem dinheiro ter entrado, **não corrija pela API**: registre a pendência e avise o dono para pedir a correção ao time Rabi |
 | grade de colaborador | ficava órfã quando a associação falhava | reler as grades de colaborador |
 | **até 01–02/10/2026:** `PUT /servicos/{id}`, `/pacientes/{id}`, `/convenios/{id}`, `/colaboradores/{id}` | o PUT **sobrescrevia**: campo/lista omitido era apagado (composição, especialidades, valor, carteiras, contatos, unidades do convênio) | reler os cadastros alterados por PUT antes dessa data e comparar com a foto antes |
 | **até 02/10/2026:** composição do serviço | produto enviado sem `valorUnitario` ia a **0** | reler a composição dos serviços com medicamento |

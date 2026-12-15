@@ -131,7 +131,7 @@ DI-1 (contas e caixas), DI-2 (formas de pagamento e taxas de cartão), DI-3
 
 - **NFS-e gerada do agendamento** (28/11/2026) usa a mesma empresa da emissão automática (unidade do
   pagamento): configure o emitente de **cada unidade** que fatura. **"Estornar" parcela é devolução em dinheiro**
-  e não desfaz baixa (#720 roadmap) — nunca use para corrigir lançamento.
+  e não desfaz baixa — a correção é reabrir parcela / anular estorno (FAQ F012, desde 14/12/2026), só com ordem escrita.
 
 - `PUT /parametros/financeiro`: omitir `categoriaPagamentoId`/`centroDeCustoId`
   (ou mandar 0, "" ou false) grava `null` — reenvie tudo.

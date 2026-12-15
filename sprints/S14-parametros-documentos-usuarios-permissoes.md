@@ -121,7 +121,7 @@ Matriz de partida (o manual indica e a clínica refina por ação):
 
 ## Armadilhas desta sprint
 
-- **Parâmetros Financeiro novos (11/12/2026):** `debitoVencidoModo` (padrão DESLIGADO; em bloqueio, agendar/acolher dá 409 `DEBITO_VENCIDO`), tolerância em dias, valor mínimo **em centavos**, `nfRepetidaModo` AVISO/BLOQUEIO. É decisão do dono (uma pergunta por vez). O `PUT` é **misto**: GET antes, objeto com `categoriaPagamentoId` e `centroDeCustoId`, GET depois.
+- **Parâmetros Financeiro novos (11/12/2026):** `debitoVencidoModo` (padrão DESLIGADO; em bloqueio, agendar/acolher dá 409 `DEBITO_VENCIDO`), tolerância em dias, valor mínimo **em centavos** (fora do Swagger; nome exato pelo GET; não é o `valorMinimoParcela`), `nfRepetidaModo` AVISO/BLOQUEIO. É decisão do dono (uma pergunta por vez). O `PUT` é **misto**: GET antes, objeto com `categoriaPagamentoId` e `centroDeCustoId`, GET depois.
 - `GET /parametros/desconto` sem configuração responde 200 com `configurado:false` (desde 27/11/2026; antes 404).
   Sem descontos configurados a tela avisa — combine os níveis com o dono e grave (GET antes; nesta rota o campo omitido mantém).
 
@@ -129,7 +129,7 @@ Matriz de partida (o manual indica e a clínica refina por ação):
   escrito.
 - PUT parcial de parâmetro gravando `null` em vínculos (os PUT de `/parametros/*` **não** declaram
   parcial: objeto completo).
-- **Permissões novas de 15/12/2026** (`financeiroCorrecao:update`, `glosa:read/update`): ficam **fora** do token
+- **Permissões novas de 15/12/2026** (`financeiroCorrecao:update`, `glosa:update`; `glosa:read` é só leitura): ficam **fora** do token
   de implantação; no Rabi, quem reabre parcela/anula estorno precisa da permissão de **estornar** no financeiro —
   dê só a quem o dono indicar.
 - **Token de implantação mínimo:** ao fechar a implantação, retire do `rbt_` as permissões que não

@@ -164,10 +164,13 @@ tem catálogo próprio: `empresa:*` não dá acesso a `convenio` nem a `local`.
 
 **Opcionais** (saldo inicial de estoque, movimentação financeira, parâmetros pela API):
 `estoque:read/create` · `financeiro:read/create` · `parametro:read/update`.
+⚠️ Desde 15/12/2026 `financeiro:create` também abre a **conciliação bancária** (importar OFX, que já concilia o
+óbvio, e criar lançamento já pago). Libere esse opcional só para o ato com ordem escrita e retire depois.
 
 **Nunca no token de implantação** (só com ordem escrita, liberadas para o ato e retiradas depois):
 `financeiroCorrecao:update` (reabrir parcela, anular estorno — 15/12/2026), `glosa:update` (decisão e
-lançamento de glosa), as de `*:delete`, NFS-e e `financeiro:update` (conciliação bancária).
+lançamento de glosa; `glosa:read` sozinho é só leitura), as de `*:delete`, NFS-e e `financeiro:update`
+(conciliar, vincular, desfazer, ignorar, trocar conta caixa).
 
 **Para o modo Diagnóstico (só leitura), recomendado pelo kit:** todas as `:read` (25
 recursos) — é o que o `testar_chave.py` confere.

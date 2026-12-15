@@ -1,6 +1,6 @@
-# O que mudou no Rabi de 29/09 a 01/12/2026 — impacto na implantação
+# O que mudou no Rabi de 29/09 a 15/12/2026 — impacto na implantação
 
-> **Fonte:** manual oficial (https://www.rabisistemas.com.br/manual/ — atualizacoes-2026, regras-de-negocio, api-externa, demandas D-37 a D-54, conferidas pela equipe do manual contra o código de produção `deploy_prd`) · Swagger de 22/11/2026 e de 01/12/2026 (`../api-externa/spec/openapi-2026-11-22.json`, `openapi-2026-12-01.json`) · medição da API em 22/11 · **Conferido em:** 2026-12-15 (§6: código `deploy_prd` de 22/11 a 01/12; §7: de 01/12 a 15/12 + Swagger de 15/12; pipelines de produção conferidos)
+> **Fonte:** manual oficial (https://www.rabisistemas.com.br/manual/ — atualizacoes-2026, regras-de-negocio, api-externa, demandas D-37 a D-54, conferidas pela equipe do manual contra o código de produção `deploy_prd`) · Swagger de 22/11/2026 e de 01/12/2026 (`../api-externa/spec/openapi-2026-11-22.json`, `openapi-2026-12-01.json`) e de 15/12/2026 (`openapi-2026-12-15.json`) · medição da API em 22/11 · **Conferido em:** 2026-12-15 (§6: código `deploy_prd` de 22/11 a 01/12; §7: de 01/12 a 15/12 + Swagger de 15/12; pipelines de produção conferidos)
 > **Vale para:** produção em 15/12/2026 · **Kit:** v0.5.0
 
 Leia antes de qualquer sprint se a clínica começou (ou parou) antes de novembro: várias telas e
@@ -140,9 +140,8 @@ publicados) + Swagger de 01/12/2026 (277 operações, só 2 textos mudaram).
   como desfazer uma baixa errada pela tela nem pela API ("Reabrir parcela", #720, é roadmap) — nunca use Estornar
   para "corrigir" baixa. **Atualizado em 14/12:** #720 entrou — ver §7 e FAQ F012.
 
-**Roadmap (não prometer):** #720 reabrir parcela/anular estorno; #722 cobrança sem atendimento e glosa sem
-movimento de caixa (e rota externa de glosa); #723–#728 recebimentos/lotes/pré-faturamento; #716–#719
-pré-acolhimento e check-in por QR; app nas lojas.
+**Roadmap em 01/12:** #720, #722 (rota de glosa), #723 e #716 (pré-check-in e check-in por QR) **entraram até
+14/12 — ver §7**. Seguem abertos: app nas lojas (#661/#689).
 
 ## 7. Atualização de 01/12 a 15/12/2026
 
@@ -153,6 +152,8 @@ sucesso em 15/12 (api `45cc64ee`, client `c48f535f`) + Swagger de 15/12/2026 (21
 - **Conciliação bancária** (10/12): 11 rotas em `/financeiro/conciliacao-bancaria/*` (importar OFX, dois lados,
   pendências, candidatos, conciliar, vincular, criar lançamento, desfazer, ignorar, trocar conta caixa da parcela).
   `responsavelId` obrigatório. Rotina da clínica, **não** é carga da implantação.
+- Valores: a conciliação bancária devolve **centavos**; em `/correcoes`, o `antes` vem em centavos e o estorno em
+  reais. A glosa nova (`POST /faturamento/glosas` e `/itens`) é em reais.
 - **Corrigir baixa ou estorno errado (#720, 14/12):** `POST /financeiro/duplicatas/{id}/reabrir`,
   `POST /financeiro/estornos/{id}/anular`, `GET /financeiro/duplicatas/{id}/correcoes`; permissão nova
   `financeiroCorrecao:update`. Reabrir vale também para parcela de convênio; `PUT` em parcela paga dá **409** e
@@ -186,7 +187,8 @@ sucesso em 15/12 (api `45cc64ee`, client `c48f535f`) + Swagger de 15/12/2026 (21
 - **Conflito de grade de equipamento (#734, 10/12):** conferido dia a dia; conflito → 409 com a explicação (S09).
 - **Parâmetros Financeiro (11/12):** `debitoVencidoModo` (padrão DESLIGADO; em bloqueio, agendar/acolher dá 409
   `DEBITO_VENCIDO`), tolerância em dias e valor mínimo **em centavos** (#747); `nfRepetidaModo` AVISO/BLOQUEIO
-  (#740). `PUT /parametros/financeiro` segue **misto**: GET antes e depois (S14).
+  (#740) — campos **fora do Swagger** (vistos no código de produção); confirme o nome exato pelo GET antes e
+  não confunda com `valorMinimoParcela`. `PUT /parametros/financeiro` segue **misto**: GET antes e depois (S14).
 - **Orçamento recalculado** mantém os preços gravados; só item novo pega o preço atual. **Cotação da IA**
   (TalkMe) usa o preço do sistema e a composição inteira.
 - **Telas novas** (ligadas por serviço/unidade, testar na S15 se a clínica usar): pré-check-in por telefone e
@@ -194,8 +196,8 @@ sucesso em 15/12 (api `45cc64ee`, client `c48f535f`) + Swagger de 15/12/2026 (21
   clínica (#731), liberação remota do limite do convênio pelo médico da agenda, nota obrigatória ao pedir
   aprovação do Farol na autorização.
 
-**Correções de 14/12 (conferir clínicas com glosa — FAQ F006):** glosa aceita gravada como paga (há rotina de
-correção `GET/POST /glosas/correcao-glosa-paga`), totais do "Acompanhamento financeiro" do convênio (#778),
+**Correções de 14/12 (conferir clínicas com glosa — FAQ F006):** glosa aceita gravada como paga (o Rabi tem uma
+rotina **interna** de correção — fora da API externa; a IA **não** a chama: só confere e avisa o dono), totais do "Acompanhamento financeiro" do convênio (#778),
 desconto no pagamento aparecendo como "parcela 2" (#784), serviço incluído em atendimento existente herda data e
 profissional (#783).
 

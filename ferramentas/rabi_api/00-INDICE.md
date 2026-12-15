@@ -15,7 +15,7 @@ caminho: na clínica `python3 .kit/ferramentas/rabi_api/<modulo>.py`; no kit (ma
 | `foto.py` | foto antes/depois (JSON, dado pessoal mascarado) e `diff` campo a campo; CLI `antes|depois|diff` | ritual de toda gravação |
 | `testar_chave.py` | uma leitura por grupo (25 áreas), validade e dias restantes, resumo Markdown sem a chave | S00, troca de chave, início de sessão |
 | `atualizar_spec.py` | baixa o Swagger, salva `spec/openapi-AAAA-MM-DD.json`, compara com o anterior, regenera `rotas/` | mantenedor do kit, quando a Rabi publica mudança |
-| `gerar_rotas.py` | gera `conhecimento/api-externa/rotas/` a partir do spec (277 operações no de 22/11/2026) | chamado pelo atualizador; ou à mão |
+| `gerar_rotas.py` | gera `conhecimento/api-externa/rotas/` a partir do spec (296 operações no de 15/12/2026) | chamado pelo atualizador; ou à mão |
 | `__init__.py` | marca o pacote | — |
 | [tests/00-INDICE.md](tests/00-INDICE.md) | testes pytest (servidor HTTP falso local, sem rede) | antes de alterar qualquer arquivo daqui |
 
