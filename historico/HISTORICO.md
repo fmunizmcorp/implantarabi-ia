@@ -44,3 +44,8 @@
 - Pedido do Diretor ("atualizar o modelo com as atualizações do sistema e o swagger"). Fontes: Swagger 01/12 (só 2 textos), código `deploy_prd` (52 commits api + 24 client, pipelines OK), manual.
 - Primeira versão publicada no modelo pelo workflow `publicar-modelo` com o secret `MODELO_PUSH_TOKEN`.
 
+## 2026-12-15 — v0.5.0 — delta do Rabi 01/12→15/12 + Swagger 15/12
+- Pedido do Diretor ("atualiza tudo com as atualizações concluídas"). Fontes: Swagger 15/12 (296 operações), código `deploy_prd` (118 commits api + 99 client; pipelines OK em 15/12), manual (rotinas diárias até 14/12).
+- Rotas novas de dinheiro (conciliação, reabrir/anular, glosa, recebimento) marcadas como proibidas sem ordem escrita; F012; novidades §7; S02/S04/S06/S08/S09/S10a/S10b/S12/S14/S15.
+- Próximo passo: rotina quinzenal de 01/01/2027 (aprendizados das clínicas) e conferir se #632 e #651 entraram.
+

@@ -167,7 +167,7 @@ especialidades **aditivas** — remover só pela tela), `PUT /convenios/{id}/esp
 `especialidadeId`; sem "Atende" no corpo mantém o valor), `PUT /parametros/desconto`,
 `PATCH /parametros/servicos-online/textos-informativos`. `PUT /parametros/financeiro` é **misto**:
 omitir (ou mandar `0`, `""`, `false`) em `categoriaPagamentoId`/`centroDeCustoId` **grava null** —
-mande sempre os dois. `PUT /convenios/{id}/planos`: mande o item completo, com `utiliza`.
+mande sempre os dois (desde 11/12/2026 o objeto tem também `debitoVencidoModo`, tolerância em dias, valor mínimo **em centavos** e `nfRepetidaModo` — reenvie o que leu). `PUT /convenios/{id}/planos`: mande o item completo, com `utiliza`.
 
 **4.2 Sobrescrevem / sincronizam (declarado)**
 

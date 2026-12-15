@@ -1,7 +1,7 @@
 # 00-ESSENCIAL — o mínimo que toda sessão sabe de cor
 
-> **Fonte:** manual oficial https://www.rabisistemas.com.br/manual/ + Swagger https://api.rabisistemas.com.br/external-docs/ (15/12/2026, 296 operações) + código de produção do Rabi (`deploy_prd`, só leitura) + experiência de implantação real · **Conferido em:** 2026-12-01
-> **Vale para:** produção em 01/12/2026 · **Kit:** v0.4.1
+> **Fonte:** manual oficial https://www.rabisistemas.com.br/manual/ + Swagger https://api.rabisistemas.com.br/external-docs/ (15/12/2026, 296 operações) + código de produção do Rabi (`deploy_prd`, só leitura) + experiência de implantação real · **Conferido em:** 2026-12-15
+> **Vale para:** produção em 15/12/2026 · **Kit:** v0.5.0
 >
 > Este arquivo é importado no boot. Todo o resto é lido **sob demanda pelo índice** (`INDICE.md`).
 
@@ -152,7 +152,7 @@ A cada passo concluído: **commit + push na branch da sessão (`claude/...`)**; 
 
 ## 9b. O sistema mudou desde a última vez?
 Clínica que começou antes de novembro/2026: leia `conhecimento/sistema-rabi/novidades-out-nov-2026.md`
-(telas do convênio em modo visualização, Farol com custos, grade × consultório, financeiro; §6 = 22/11–01/12) e faça
+(telas do convênio em modo visualização, Farol com custos, grade × consultório, financeiro; §6 = 22/11–01/12, §7 = 01/12–15/12) e faça
 uma vez a conferência da FAQ F006 (PUT antigos, sexo invertido pela tela antes de 30/10).
 
 ## 10. Não perder nada que já existe

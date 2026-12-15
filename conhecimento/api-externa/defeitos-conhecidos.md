@@ -35,7 +35,7 @@ kit ainda não mediu — o cliente continua tolerante ao comportamento antigo.
 | 22 | Mensagem de 500 técnica (SQL/stack) | **mudou (10/10, `5d151874`)**: "Ocorreu um erro inesperado… (código xxx)" | 500 genérico | FAQ casa por rota + status; guardar o código |
 | 23 | Swagger de 22/11 em `PUT /empresas/{id}` diz "Substitui o cadastro por completo (mesmo comportamento do `PUT /convenios/{id}`)" — mas o de convênio é parcial desde 01–02/10 | **corrigido no Swagger de 01/12/2026**: "Substitui o cadastro por completo … (diferente do `PUT /convenios/{id}`, que é parcial)" | — | empresa = **objeto completo**; convênio = parcial (convencoes.md §4) |
 
-## 2. Defeitos que o Swagger **declara em aberto** (conferido no código em 22/11: desconto/alçada de colaborador e motivo-cancelamento seguem abertos; demais sem evidência de correção) ("reportado ao time")
+## 2. Defeitos que o Swagger **declara em aberto** (conferido no código em 15/12: desconto/alçada de colaborador e atualizar-validacoes seguem abertos; motivo-cancelamento corrigido; demais sem evidência de correção) ("reportado ao time")
 
 | Rota | Defeito | Como detectar | Contorno |
 |---|---|---|---|
@@ -43,7 +43,7 @@ kit ainda não mediu — o cliente continua tolerante ao comportamento antigo.
 | `POST /parametros/alcada-compra/colaborador/{id}` | mesmo defeito: sempre 401 | idem | pela tela |
 | `POST /parametros/acolhimento/atualizar-validacoes/{pacienteId}` | sempre 401 (a chave não carrega colaborador) | idem | pela tela |
 | `PUT /faturamento/glosas/produto` · `/taxa` · `/servico` | `motivoGlosado` inexistente devolve **401** (parece chave) — **reconferir**: em 28/09 o Rabi parou de transformar em 401 erros cuja mensagem cita "token", e o sem-motivo deixou de conectar motivo qualquer; `valorPagoGlosa` em **centavos**; o id do corpo é o da linha de **conversão** (`produtoConvercao`/`taxaConvercao`/`servicoConversao`), apesar do nome `ProdutoAtendimentoId` | 401 nestas rotas | conferir o motivo em `GET /faturamento/glosas/motivos` |
-| `POST /grades-equipamento`, `PUT` e `DELETE /grades-equipamento/{id}` | **corrigido 28/09 17:43** (gravavam certo e devolviam 500) — o Swagger de 22/11 ainda mostra "Bug conhecido" (texto desatualizado, código corrigido) | 500 nestas rotas | se ainda vier 500: reler com `GET /grades-equipamento?equipamentoId=…` antes de repetir |
+| `POST /grades-equipamento`, `PUT` e `DELETE /grades-equipamento/{id}` | **corrigido 28/09 17:43** (gravavam certo e devolviam 500) — o Swagger de 15/12 ainda mostra "Bug conhecido" (texto desatualizado, código corrigido) | 500 nestas rotas | se ainda vier 500: reler com `GET /grades-equipamento?equipamentoId=…` antes de repetir |
 | `PUT /grades-colaborador/{id}` | o `{id}` do caminho é **ignorado**; o corpo é **lista direta** e cada item leva o próprio `id`. Grade inexistente vira **500**, não 404 | 500 | conferir o `id` no corpo antes; reler depois |
 | `POST /tabelas-preco/produtos` | **corrigido 28/09 17:43** (respondia antes de gravar; o `/bulk` gravava sem converter para centavos) | — | seguir relendo depois (ritual); conferir o que foi gravado antes — [F006](../faq-ias/F006-conferir-gravacoes-anteriores-a-28-09.md) |
 | `GET /agendamentos/motivo-cancelamento` | **corrigido no Swagger de 15/12/2026**: devolve só motivos ativos, com `origem` (PACIENTE/PROFISSIONAL/CLINICA) e `exigeDescricao` (mande `descricao` ao cancelar). Antes: 200 com o número `401` no corpo | corpo = `401` (versão antiga) | o cliente segue levantando `ErroRabi` se o corpo vier `401` |

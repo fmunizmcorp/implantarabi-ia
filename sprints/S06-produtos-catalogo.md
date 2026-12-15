@@ -107,6 +107,7 @@ codificar), SA-3 (cadastro do sistema anterior).
 
 ## Armadilhas desta sprint
 
+- **Produto com saldo não inativa** (desde 11/12/2026): **409**; tipo de produto/princípio ativo com produtos ligados também. Inativar preserva mínimo/máximo. FAQ F007.
 - Produto sem fabricante não salva — cadastre o fabricante na S04 antes.
 - **Códigos como texto (02/10/2026):** `codigoEAN` com 8, 12, 13 ou 14 dígitos e `codigoNCM` com 8,
   **sempre como string** (número perde o zero à esquerda); `codigoProduto` até 10 caracteres

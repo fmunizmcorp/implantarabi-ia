@@ -220,6 +220,7 @@ Detalhe: [07-quatro-linhas](../conhecimento/precos-e-conversao/07-quatro-linhas-
 
 ## Armadilhas desta sprint
 
+- **Limite de parcelas no particular** (desde 10/12/2026, #738): vale o **menor** entre convênio, serviço e produto; `0`/vazio = sem limite.
 - **"Exige autorização" passou a travar o agendamento** (26/11/2026): agendamento de serviço que exige
   autorização prévia fica em "Pendente autorização" até haver autorização de **cada** serviço (senão 422, inclusive
   pela IA de atendimento). Marque só o que o contrato exige.

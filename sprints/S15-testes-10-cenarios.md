@@ -101,6 +101,7 @@ Nada é apagado de verdade: tudo fica cancelado ou inativo e listado.
 
 ## Armadilhas desta sprint
 
+- **Telas novas de 09–14/12/2026** (pré-check-in por telefone, check-in por QR, senhas/painel de chamada, cancelar/remarcar pelo portal): teste só se a clínica ligou — são ligadas por serviço/unidade.
 - **Cenário extra recomendado (26/11/2026):** agendar um serviço que exige autorização prévia sem autorização →
   deve ficar "Pendente autorização" e recusar a confirmação (422); com a autorização Autorizada, deve liberar.
 

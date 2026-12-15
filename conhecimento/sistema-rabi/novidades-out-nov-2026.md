@@ -1,7 +1,7 @@
 # O que mudou no Rabi de 29/09 a 01/12/2026 — impacto na implantação
 
-> **Fonte:** manual oficial (https://www.rabisistemas.com.br/manual/ — atualizacoes-2026, regras-de-negocio, api-externa, demandas D-37 a D-54, conferidas pela equipe do manual contra o código de produção `deploy_prd`) · Swagger de 22/11/2026 e de 01/12/2026 (`../api-externa/spec/openapi-2026-11-22.json`, `openapi-2026-12-01.json`) · medição da API em 22/11 · **Conferido em:** 2026-12-01 (§6: código `deploy_prd` de 22/11 a 01/12, pipelines de produção conferidos)
-> **Vale para:** produção em 01/12/2026 · **Kit:** v0.4.1
+> **Fonte:** manual oficial (https://www.rabisistemas.com.br/manual/ — atualizacoes-2026, regras-de-negocio, api-externa, demandas D-37 a D-54, conferidas pela equipe do manual contra o código de produção `deploy_prd`) · Swagger de 22/11/2026 e de 01/12/2026 (`../api-externa/spec/openapi-2026-11-22.json`, `openapi-2026-12-01.json`) · medição da API em 22/11 · **Conferido em:** 2026-12-15 (§6: código `deploy_prd` de 22/11 a 01/12; §7: de 01/12 a 15/12 + Swagger de 15/12; pipelines de produção conferidos)
+> **Vale para:** produção em 15/12/2026 · **Kit:** v0.5.0
 
 Leia antes de qualquer sprint se a clínica começou (ou parou) antes de novembro: várias telas e
 regras mudaram. O que não tem data de produção aqui é **roadmap** — não prometa.
@@ -134,12 +134,71 @@ publicados) + Swagger de 01/12/2026 (277 operações, só 2 textos mudaram).
 - **NFS-e do agendamento** (28/11): "Gerar NFS-e" usa a mesma empresa da emissão automática (unidade do
   pagamento antes do local) — o emitente da **unidade** precisa estar configurado (S12).
 - **Descontos** (27/11): sem configuração, a tela avisa com atalho — configure Parâmetros › Descontos (S14).
-- **Glosa com parcela paga** (01/12): a tela não recusa mais; o que já entrou fica e o saldo vira glosa. Ainda
-  **não** há rota de glosa desse tipo na API externa.
+- **Glosa com parcela paga** (01/12): a tela não recusa mais; o que já entrou fica e o saldo vira glosa.
+  (Desde 14/12 há rota de glosa na API — ver §7.)
 - ⚠️ **"Estornar" uma parcela é devolução em dinheiro** (cria saída de caixa) e **não** reabre a parcela. Não há
   como desfazer uma baixa errada pela tela nem pela API ("Reabrir parcela", #720, é roadmap) — nunca use Estornar
-  para "corrigir" baixa.
+  para "corrigir" baixa. **Atualizado em 14/12:** #720 entrou — ver §7 e FAQ F012.
 
 **Roadmap (não prometer):** #720 reabrir parcela/anular estorno; #722 cobrança sem atendimento e glosa sem
 movimento de caixa (e rota externa de glosa); #723–#728 recebimentos/lotes/pré-faturamento; #716–#719
 pré-acolhimento e check-in por QR; app nas lojas.
+
+## 7. Atualização de 01/12 a 15/12/2026
+
+Fonte: código `deploy_prd` do rabi-api (118 commits) e do rabi-client (99), últimos pipelines de produção com
+sucesso em 15/12 (api `45cc64ee`, client `c48f535f`) + Swagger de 15/12/2026 (216 caminhos, **296 operações**).
+
+**API externa (dinheiro e faturamento — tudo com ordem escrita do dono)**
+- **Conciliação bancária** (10/12): 11 rotas em `/financeiro/conciliacao-bancaria/*` (importar OFX, dois lados,
+  pendências, candidatos, conciliar, vincular, criar lançamento, desfazer, ignorar, trocar conta caixa da parcela).
+  `responsavelId` obrigatório. Rotina da clínica, **não** é carga da implantação.
+- **Corrigir baixa ou estorno errado (#720, 14/12):** `POST /financeiro/duplicatas/{id}/reabrir`,
+  `POST /financeiro/estornos/{id}/anular`, `GET /financeiro/duplicatas/{id}/correcoes`; permissão nova
+  `financeiroCorrecao:update`. Reabrir vale também para parcela de convênio; `PUT` em parcela paga dá **409** e
+  aponta para "Reabrir". Passo a passo: FAQ F012.
+- **Glosa pela API (#722, 04 e 14/12):** `POST /faturamento/glosas` (decisão por item, idempotente, até 200, 207),
+  `POST /faturamento/glosas/itens` (glosa total por item), `GET .../decisao/status` e `.../decisao/motivos`;
+  permissões `glosa:read/update`; valores em reais; "Aceito" fecha o saldo **sem** movimento de caixa.
+- **Recebimento de guia (#723, 07/12):** `GET /faturamento/recebimento/{id}/eventos` (origem TELA/API/MIGRACAO).
+- **Lote TISS duplicado (#782, 14/12):** o 409 `LOTE_DUPLICADO` traz o id do título que já usa o lote; só títulos
+  ativos contam; a listagem aceita `incluirInativos`.
+- **Agendamento com `paciente.id` (#721, 07/12):** só referencia o paciente — contatos e endereço **não** são mais
+  apagados; id inexistente → **404**.
+- **Motivos de cancelamento (#730, 10/12):** só ativos, com `origem` e `exigeDescricao`, filtro `?origem=`
+  (defeito antigo "200 com 401" corrigido).
+- **Convênio — `codigoPrestadorNaOperadora` (#737, 10/12):** código da clínica na operadora (até 14 caracteres),
+  vai no XML TISS, na guia SP/SADT e no webservice; vazio = código da operadora. Está no `POST`, no `/bulk` e no
+  `PUT /convenios/{id}` do Swagger — confirme sempre pela foto depois (S10a).
+
+**Regras que afetam a carga (S02–S14)**
+- **Serviço (11/12):** o mesmo produto duas vezes na composição → **400** (também no `/bulk`). Nome repetido só
+  avisa na tela (409), a API não bloqueia — o kit continua casando por nome antes de criar (S08).
+- **Exclusão segura no estoque (11/12):** produto ou depósito com saldo, e fabricante/fornecedor/princípio ativo/
+  tipo de produto com produtos ligados → **409** com a lista. Inativar produto agora preserva mínimo/máximo
+  (S02, S04, S06, FAQ F007).
+- **Mesma taxa no serviço e no subserviço (11/12):** vira uma linha só na composição.
+- **Limite de parcelas no particular (#738, 10/12):** vale o **menor** entre convênio, serviço e produto;
+  `0`/vazio = sem limite (S10/S11).
+- **Repasse de subserviço (10/12):** sem linha própria do profissional, usa o repasse geral — muda o custo do
+  Farol (S09/S11).
+- **Guia no pré-faturamento (10/12):** valor do serviço vazio usa o do cadastro; `0` é zero de verdade.
+- **Conflito de grade de equipamento (#734, 10/12):** conferido dia a dia; conflito → 409 com a explicação (S09).
+- **Parâmetros Financeiro (11/12):** `debitoVencidoModo` (padrão DESLIGADO; em bloqueio, agendar/acolher dá 409
+  `DEBITO_VENCIDO`), tolerância em dias e valor mínimo **em centavos** (#747); `nfRepetidaModo` AVISO/BLOQUEIO
+  (#740). `PUT /parametros/financeiro` segue **misto**: GET antes e depois (S14).
+- **Orçamento recalculado** mantém os preços gravados; só item novo pega o preço atual. **Cotação da IA**
+  (TalkMe) usa o preço do sistema e a composição inteira.
+- **Telas novas** (ligadas por serviço/unidade, testar na S15 se a clínica usar): pré-check-in por telefone e
+  check-in por QR (#716), senhas e painel de chamada (#729), paciente cancela/remarca pelo portal no prazo da
+  clínica (#731), liberação remota do limite do convênio pelo médico da agenda, nota obrigatória ao pedir
+  aprovação do Farol na autorização.
+
+**Correções de 14/12 (conferir clínicas com glosa — FAQ F006):** glosa aceita gravada como paga (há rotina de
+correção `GET/POST /glosas/correcao-glosa-paga`), totais do "Acompanhamento financeiro" do convênio (#778),
+desconto no pagamento aparecendo como "parcela 2" (#784), serviço incluído em atendimento existente herda data e
+profissional (#783).
+
+**Ainda abertos (não prometer):** #632 trava "Liberar para edição" nas abas do convênio; #651 sentido da
+conciliação manual (entrada só com entrada); #661/#689 app nas lojas; #785 teleconsulta e ditado (planejado).
+Defeitos que seguem: ver `conhecimento/api-externa/defeitos-conhecidos.md` §2.

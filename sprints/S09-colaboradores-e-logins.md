@@ -115,6 +115,7 @@ parecidas. Na dúvida, "não tenho certeza" + pergunta.
 
 ## Armadilhas desta sprint
 
+- **Repasse de subserviço** (desde 10/12/2026): sem linha própria do profissional, usa o repasse geral — confira o custo no Farol (S11). **Grade de equipamento** conferida dia a dia: conflito → 409 com a explicação.
 - **Novidades de 24–30/11/2026:** cada especialidade do colaborador aceita `observacaoAgendamento` (orienta a IA
   e a recepção); a grade passa a respeitar "máx. encaixes por horário" e "tempo mínimo entre encaixes" — preencha
   de propósito; `DELETE /colaboradores/{id}` aceita `motivo` (só com ordem escrita); reativar pela tela traz

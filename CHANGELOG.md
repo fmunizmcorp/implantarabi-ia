@@ -1,5 +1,25 @@
 # CHANGELOG
 
+## v0.5.0 — 2026-12-15
+O que mudou no Rabi de 01/12 a 15/12/2026 (código `deploy_prd`: 118 commits api + 99 client, últimos pipelines de
+produção OK) e Swagger de 15/12 (**296 operações**, +19, nenhuma removida).
+- **Rotas novas (todas de dinheiro/faturamento, só com ordem escrita):** conciliação bancária ×11 (OFX), reabrir
+  parcela / anular estorno / histórico de correções (#720, permissão `financeiroCorrecao:update`), glosa pela API ×4
+  (#722, `glosa:read/update`), eventos do recebimento (#723). FAQ nova **F012**; proibidas §2; permissões novas fora
+  do token de implantação (`chave-e-token.md`, S14).
+- **Convênio:** `codigoPrestadorNaOperadora` (#737, até 14 caracteres, vai no XML) — pergunta na S10a.
+- **Regras de carga:** produto repetido na composição do serviço → 400 (S08); depósito/produto com saldo e
+  fabricante/fornecedor/tipo/princípio ativo com produtos → 409 com lista (S02/S04/S06, F007); limite de parcelas
+  do particular = o menor (S10b); repasse de subserviço usa o geral (S09); Parâmetros Financeiro ganhou débito
+  vencido (mínimo em centavos) e NF repetida (S14, `convencoes.md` §4).
+- **Corrigidos pelo Rabi:** motivo-cancelamento (agora com `origem`/`exigeDescricao`); agendamento com `paciente.id`
+  não apaga mais contatos (#721); glosa aceita gravada como paga (14/12, rotina de correção).
+- Docs: novidades §7 (e §6 atualizada: #720 e glosa já não são roadmap), defeitos, ESSENCIAL §7/§9b, índices.
+- Ação nas clínicas: uma baixa ou estorno errado agora se corrige (reabrir parcela / anular estorno, FAQ F012) — sempre com ordem escrita do dono e nunca com o token de implantação.
+- Ação nas clínicas: pergunte ao dono, convênio por convênio, se há código de prestador próprio na operadora (`codigoPrestadorNaOperadora`) e grave pelo ritual (S10a).
+- Ação nas clínicas: se a clínica tem glosas de antes de 14/12, refaça a conferência da FAQ F006 (glosa aceita pode ter sido gravada como paga).
+- Ação nas clínicas: ao gravar serviço, junte o mesmo produto numa linha só (repetido agora dá 400).
+
 ## v0.4.1 — 2026-12-01
 O que mudou no Rabi de 22/11 a 01/12/2026 (código `deploy_prd`, pipelines de produção conferidos) e Swagger de 01/12.
 - **Swagger 01/12:** 277 operações; `PUT /empresas` = objeto completo e `PUT /convenios` = parcial agora sem

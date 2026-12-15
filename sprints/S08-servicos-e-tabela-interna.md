@@ -141,6 +141,7 @@ em https://www.rabisistemas.com.br/manual/precos/guia-implantador.html#regra-uni
 
 ## Armadilhas desta sprint
 
+- **Produto repetido na composição → 400** (desde 11/12/2026, também no `/bulk`): some as quantidades numa linha só antes de gravar. Nome de serviço repetido a API **não** bloqueia — case por nome antes de criar. A mesma taxa no serviço e no subserviço vira uma linha só.
 - **Novidades de 23–26/11/2026** (código de produção; fora do Swagger): `sessoesOrcamento` (nº de sessões que
   o orçamento traz — ex.: 6 aplicações; a composição conta uma vez) e `observacaoAgendamento` (texto que orienta a
   IA de atendimento e a recepção; não bloqueia). Preencha quando o contrato ou o protocolo pedir; no PUT vão pelo

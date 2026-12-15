@@ -116,6 +116,7 @@ pela tela (Estoque → Princípios Ativos) pelo implantador.
 
 ## Armadilhas desta sprint
 
+- **Fornecedor/fabricante com produtos ligados não inativa** (desde 11/12/2026): **409** com a lista dos produtos; ver FAQ F007.
 - **Operadora "Particular":** é a base do convênio "Particular" (S10). A API
   exige registro ANS, CNPJ e CNES, que não existem para "Particular". **Não
   tenho certeza** de qual valor o Rabi espera: primeiro veja se o ambiente já

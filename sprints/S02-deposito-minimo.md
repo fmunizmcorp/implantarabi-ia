@@ -66,6 +66,7 @@ Nenhum.
 
 ## Armadilhas desta sprint
 
+- **Depósito com saldo não inativa** (desde 11/12/2026): `DELETE` → **409** com a lista; ver FAQ F007.
 - Criar **só o mínimo** agora. Depósitos adicionais, entradas, saldo e custos
   ficam para a S12.
 - Um aviso interno antigo dizia que "a API não cria depósito": o Swagger
